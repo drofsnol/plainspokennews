@@ -25,7 +25,7 @@ Output (all generated, do not edit by hand):
   sitemap.xml, robots.txt, feed.xml, assets/search.json (for the search bar)
 Old links like /#<id> are forwarded to the article page by a script on the front page.
 """
-import datetime as dt, html, json, pathlib, re, sys
+import datetime as dt, hashlib, html, json, pathlib, re, sys
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
@@ -47,6 +47,10 @@ def read_meta(path):
     try: meta = json.loads(m.group(1))
     except json.JSONDecodeError as e: fail(f"{path} meta is not valid JSON: {e}")
     return meta, text[m.end():]
+
+def asset(rel):
+    """Asset URL with a content hash, so browsers fetch the new file as soon as it changes."""
+    return f"/{rel}?v=" + hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:8]
 
 def short_date(d): return f"{MONTHS[d.month-1]} {d.day}"
 def esc(s): return html.escape(str(s), quote=True)
@@ -105,9 +109,9 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{asset('assets/site.css')}">
 <script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
-<script src="/assets/site.js" defer></script>
+<script src="{asset('assets/site.js')}" defer></script>
 {extra_head}</head>
 <body>
 <header class="wrap">

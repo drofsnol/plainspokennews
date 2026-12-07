@@ -22,7 +22,7 @@
   const q = document.getElementById('q'), list = document.getElementById('results');
   if (!q || !list) return;
   let index = null;
-  const load = () => index || (index = fetch('/assets/search.json').then(r => r.json()).catch(() => []));
+  const load = () => index || (index = fetch('/assets/search.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []));
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const close = () => { list.hidden = true; list.innerHTML = ''; };
   const run = async () => {
