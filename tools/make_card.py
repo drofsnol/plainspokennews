@@ -8,7 +8,11 @@ card.json fields:
   date      e.g. "DEC. 7, 2026"
   headline  short headline (aim for under ~60 characters)
   deck      one plain sentence of context (aim for under ~140 characters)
-  facts     list of exactly 3 {"big": "56-44", "small": "Democratic Senate majority starting in January"}
+  facts     optional; only used with --full. List of 3 {"big": "56-44", "small": "..."}
+
+By default the card is the short version: label/date line, headline, amber bar
+and deck, 1080 px wide with the height fitted to the text (no facts, no footer).
+Add --full for the tall 1080x1350 card with the three facts and footer.
 """
 import html, json, pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -18,10 +22,10 @@ FONTS = (ROOT / "fonts").as_uri()
 
 def esc(s): return html.escape(str(s))
 
-def build(c):
+def build(c, full=False):
     facts = "".join(
         f'<div class="f"><span class="big">{esc(f["big"])}</span><span class="small">{esc(f["small"])}</span></div>'
-        for f in c["facts"][:3])
+        for f in c.get("facts", [])[:3])
     n = len(c["headline"])
     hsize = 112 if n <= 42 else 96 if n <= 62 else 84
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -30,6 +34,8 @@ def build(c):
 @font-face{{font-family:Archivo;src:url('{FONTS}/Archivo.ttf');font-weight:100 900}}
 body{{margin:0}}
 .card{{width:1080px;height:1350px;box-sizing:border-box;background:#fff;padding:88px 92px 80px;display:flex;flex-direction:column}}
+.card.short{{height:auto;padding:80px 92px 72px}}
+.endrule{{margin-top:52px;border-top:2px solid #151515}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:2px solid #D9D6D0;font:700 26px Archivo,sans-serif;letter-spacing:3px;color:#5B5B5B}}
 h1{{margin:64px 0 0;font-family:Newsreader,serif;font-size:{hsize}px;font-weight:800;line-height:1.02;letter-spacing:-3px;color:#151515}}
 .bar{{margin-top:36px;width:120px;height:6px;background:#E3A82B}}
@@ -43,23 +49,25 @@ h1{{margin:64px 0 0;font-family:Newsreader,serif;font-size:{hsize}px;font-weight
 .ps{{font:800 52px/1 Newsreader,serif;letter-spacing:-2px;color:#151515}}
 .nw{{font:700 22px Archivo,sans-serif;letter-spacing:6px;color:#151515}}
 .url{{font:700 24px Archivo,sans-serif;letter-spacing:3px;color:#5B5B5B}}
-</style></head><body><div class="card">
+</style></head><body><div class="card{'' if full else ' short'}">
 <div class="top"><span>{esc(c["label"]).upper()}</span><span>{esc(c["date"]).upper()}</span></div>
 <h1>{esc(c["headline"])}</h1><div class="bar"></div>
 <p class="deck">{esc(c["deck"])}</p>
-<div class="facts">{facts}</div>
-<div class="foot"><div class="mark"><span class="ps">PS</span><span class="nw">NEWS</span></div><span class="url">PLAINSPOKENNEWS.COM</span></div>
+{f'<div class="facts">{facts}</div><div class="foot"><div class="mark"><span class="ps">PS</span><span class="nw">NEWS</span></div><span class="url">PLAINSPOKENNEWS.COM</span></div>' if full else '<div class="endrule"></div>'}
 </div></body></html>"""
 
 def main():
-    c = json.loads(pathlib.Path(sys.argv[1]).read_text())
-    out = pathlib.Path(sys.argv[2]); out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ROOT / "_card.html"; tmp.write_text(build(c))
+    args = [a for a in sys.argv[1:] if a != "--full"]; full = "--full" in sys.argv
+    c = json.loads(pathlib.Path(args[0]).read_text())
+    out = pathlib.Path(args[1]); out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ROOT / "_card.html"; tmp.write_text(build(c, full))
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width":1080,"height":1350})
         pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
-        over = pg.evaluate("(()=>{const c=document.querySelector('.card');return c.scrollHeight>c.clientHeight})()")
-        pg.screenshot(path=str(out), clip={"x":0,"y":0,"width":1080,"height":1350})
+        over = pg.evaluate("(()=>{const c=document.querySelector('.card');return c.scrollHeight>c.clientHeight})()") if full else False
+        h = 1350 if full else pg.evaluate("document.querySelector('.card').getBoundingClientRect().height")
+        if not full and h > 1350: over = True
+        pg.screenshot(path=str(out), clip={"x":0,"y":0,"width":1080,"height":min(int(h),1350)})
         b.close()
     tmp.unlink()
     if over: print("WARNING: text overflows the card; shorten the headline or deck", file=sys.stderr); sys.exit(2)
