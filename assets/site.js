@@ -19,6 +19,11 @@
   sysDark.addEventListener('change', label);
   label();
 
+  // phones: slim nameplate bar once the big one scrolls away
+  const plate = document.querySelector('.plate'), mini = document.querySelector('.mini');
+  if (plate && mini && 'IntersectionObserver' in window)
+    new IntersectionObserver(([e]) => mini.classList.toggle('on', !e.isIntersecting)).observe(plate);
+
   const q = document.getElementById('q'), list = document.getElementById('results');
   if (!q || !list) return;
   let index = null;

@@ -114,6 +114,7 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
 <script src="{asset('assets/site.js')}" defer></script>
 {extra_head}</head>
 <body>
+<div class="mini" aria-hidden="true"><a href="/" tabindex="-1">{NAME}</a></div>
 <header class="wrap">
 <div class="top sans"><span id="today">{dateline}</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
 <div class="plate"><a href="/"><div class="h1">{NAME}</div></a><p>{TAG}</p></div>
