@@ -22,7 +22,7 @@ Output (all generated, do not edit by hand):
   stories/index.html             every article, newest first
   about/index.html
   <yyyy>/<mm>/<id>/index.html    one page per article, with share-preview tags
-  sitemap.xml, robots.txt, feed.xml
+  sitemap.xml, robots.txt, feed.xml, assets/search.json (for the search bar)
 Old links like /#<id> are forwarded to the article page by a script on the front page.
 """
 import datetime as dt, html, json, pathlib, re, sys
@@ -106,18 +106,31 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
+<script src="/assets/site.js" defer></script>
 {extra_head}</head>
 <body>
 <header class="wrap">
-<div class="top sans"><span id="today">{dateline}</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
+<div class="top sans"><span id="today">{dateline}</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
 <div class="plate"><a href="/"><div class="h1">{NAME}</div></a><p>{TAG}</p></div>
 <div class="dbl"></div>
 <nav class="sans" aria-label="Main">{nav}</nav>
+<form class="search sans" role="search" action="/stories/" onsubmit="return false">
+<label for="q" class="vh">Search stories</label>
+<input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
+<ul id="results" class="results" hidden></ul>
+</form>
 </header>
 <main class="wrap">
 {body}
 </main>
-<footer><div class="wrap sans"><span>© {today.year} {NAME}</span><span>A newsletter is on the way. For now, follow us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>.</span></div></footer>
+<footer><div class="wrap sans"><span>© {today.year} {NAME}</span>
+<details class="contact"><summary>Contact us</summary>
+<ul>
+<li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>
+<li><a href="https://instagram.com/plainspokennews">Instagram</a></li>
+<li><a href="mailto:plainspokennews@gmail.com">plainspokennews@gmail.com</a></li>
+</ul></details></div></footer>
 <script>{{const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('en-US',{{weekday:'long',month:'long',day:'numeric',year:'numeric'}});}}</script>
 </body>
 </html>
@@ -190,6 +203,11 @@ def main():
     about = re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h2">\1</h1>', about, count=1)
     write("about/index.html", page("About", f'<section class="about">\n{about}</section>', active="about", url="/about/",
                                    desc="How Plain Spoken News reports: several outlets, left, right and in between, in plain words."))
+
+    # search index: headline, summary, category, date and plain body text of every article
+    def plain(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"\{\{url:[a-z0-9-]+\}\}", "", t)))).strip()
+    write("assets/search.json", json.dumps([{"u": a["path"], "h": a["headline"], "d": a["dek"], "c": a["category"],
+        "t": f"{short_date(a['d'])}, {a['d'].year}", "b": plain(a["body"])} for a in arts], ensure_ascii=False))
 
     # sitemap, robots, feed
     urls = ["/", "/stories/", "/about/"] + [a["path"] for a in arts]
