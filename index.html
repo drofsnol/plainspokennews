@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Spoken News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a small, serious newspaper, not an app
+   IDEA the front page and inside page of a printed daily: nameplate, rules, columns of type
+   PICTURE the lead story set like a front page, with a ruled "how others covered it" table inside
+   COLOUR newsprint white, black ink, thin grey rules, the Page's amber only as a hairline
+   TYPE Newsreader for headlines and text, Archivo for the small labels
+   LAYOUT nameplate across the top; lead story with a narrow side column; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141618);--ink:light-dark(#151515,#E9E6DF);--soft:light-dark(#5B5B5B,#A9A69F);--rule:light-dark(#D9D6D0,#34373B);--amber:#E3A82B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+.sans{font-family:'Archivo',system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;color:var(--soft);padding-block:12px;border-bottom:1px solid var(--rule)}
+.plate{text-align:center;padding:22px 0 14px}
+.plate a{text-decoration:none}
+.plate h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.plate p{margin:8px 0 0;font-style:italic;color:var(--soft);font-size:17px}
+.dbl{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;font-size:14px;padding-block:6px;border-bottom:1px solid var(--rule)}
+nav a{text-decoration:none;padding:10px 12px}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+</style>
+<header class="wrap">
+<div class="top sans"><span>Sunday, December 6, 2026</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
+<div class="plate"><a href="#latest"><h1>Plain Spoken News</h1></a><p>Say what we mean. Mean what we say.</p></div>
+<div class="dbl"></div>
+<nav class="sans" aria-label="Main"><a href="#latest" data-v="latest">Front page</a><a href="#shutdown-deadline" data-v="shutdown-deadline">Shutdown talks</a><a href="#how-we-work" data-v="how-we-work">About us</a></nav>
+</header>
+
+<style>
+.front{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:0 40px;padding-block:28px 12px}
+.front>div:first-child{border-right:1px solid var(--rule);padding-right:40px}
+.label{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--soft);margin:0 0 8px}
+.front h2{font-size:clamp(32px,4.4vw,50px)}
+.deck{font-size:21px;line-height:1.4;color:var(--soft);margin:14px 0 18px}
+.cols{columns:2 260px;column-gap:32px}
+.cols p{margin:0 0 14px}
+.more{font-weight:700}
+.side h3{font-size:20px;margin-bottom:6px}
+.side .big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
+.side p{font-size:16px;margin:0 0 12px}
+.side hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+@media(max-width:760px){.front{grid-template-columns:minmax(0,1fr)}.front>div:first-child{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:20px}}
+</style>
+<main class="wrap">
+<section class="view" id="latest">
+<div class="front">
+<div>
+<p class="label sans">Congress</p>
+<h2><a href="#shutdown-deadline" style="text-decoration:none">Shutdown talks hinge on the Iran war, with five days left</a></h2>
+<p class="deck">Republicans want more money for the Pentagon. Democrats want limits on offensive operations. A deal trading one for the other could be written this weekend.</p>
+<div class="cols">
+<p>Congress has until the end of Friday, Dec. 11, to keep the government open, and the holdup isn't the usual fight over spending levels. It's the war with Iran.</p>
+<p>Senate Democrats, led by Tammy Duckworth of Illinois and Tim Kaine of Virginia, want any funding bill to cut off money for offensive operations against Iran. Republicans want billions more for the military, including money to replace munitions used up in the fighting.</p>
+<p>Senate Majority Leader John Thune said he hopes to have bill text by the end of the weekend, with a first vote early next week.</p>
+<p><a class="more" href="#shutdown-deadline">Read the full story and how each outlet covered it</a></p>
+</div>
+</div>
+<aside class="side">
+<h3>The deadline</h3>
+<div class="big" id="cd">5 days</div>
+<p id="cdnote">Funding runs out at the end of Friday, Dec. 11.</p>
+<hr>
+<h3>About Plain Spoken</h3>
+<p>We read the same story in several outlets, left, right and in between, and tell you where they agree and where they don't. <a href="#how-we-work">How we do it</a></p>
+</aside>
+</div>
+</section>
+
+<style>
+.story{max-width:700px;padding-block:28px 12px}
+.story h2{font-size:clamp(32px,4.4vw,48px)}
+.by{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 24px}
+.story p{margin:0 0 18px}
+.story h3{font-size:24px;margin:34px 0 12px}
+.tbl{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
+th{text-align:left;font-family:'Archivo',sans-serif;font-size:13px;color:var(--soft);font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+td:first-child{font-weight:700;white-space:nowrap;padding-right:20px}
+td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',sans-serif;font-size:12px}
+.note{font-size:15px;color:var(--soft)}
+.src{font-size:15px;padding-left:1.1em}.src li{margin:5px 0}
+@media(max-width:600px){td:first-child{white-space:normal}}
+</style>
+<article class="view story" id="shutdown-deadline">
+<p class="label sans">Congress</p>
+<h2>Shutdown talks hinge on the Iran war, with five days left</h2>
+<p class="by sans">Plain Spoken News · Updated Dec. 6, 2026, 11 p.m. Central</p>
+
+<p>Congress has until the end of Friday, Dec. 11, to pass a funding bill, or much of the federal government shuts down. Both parties say they don't want that. What's holding things up is the war with Iran.</p>
+<p>The deal taking shape is a trade. Democrats would agree to more money for the Pentagon, including funds to restock munitions. In return, the bill would bar spending on offensive operations against Iran. Defensive work, like escorting ships through the Strait of Hormuz, would go on.</p>
+<p>Senate Majority Leader John Thune, R-S.D., said negotiators need to release the bill text this weekend to make the deadline, and he has lined up a procedural vote early next week. Republicans hold both chambers until January, but if every Republican votes yes, the bill still needs about seven Senate Democrats.</p>
+
+<h3>Where it gets complicated</h3>
+<p>The biggest sticking point is the naval blockade of Iranian ports. Sens. Tammy Duckworth and Tim Kaine, who wrote the Democrats' proposal, say a blockade is an offensive operation and should be covered. Republicans haven't agreed to that.</p>
+<p>It's also not clear how much the limits would actually restrict. "Presidents have a lot of loopholes," Sen. Kevin Cramer, R-N.D., said, according to Reuters. And the size of the Pentagon money is still open. The White House had asked for about $350 billion in new spending, which Democrats opposed.</p>
+<p>House Democrats are another question mark. Many of them said last month they didn't want to force a shutdown over the war.</p>
+
+<h3>How others covered it</h3>
+<p>The facts above show up in nearly every report. What changes is the emphasis.</p>
+<div class="tbl"><table>
+<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
+<tbody>
+<tr><td>AP<small>Wire service</small></td><td>Democrats see new leverage after the midterms, and Republicans are open to a deal.</td></tr>
+<tr><td>Reuters<small>Wire service</small></td><td>Both sides sounded hopeful Thursday while blaming each other. Republicans said Democrats would shut down the government over the war; Democrats said Republicans rubber-stamp the president.</td></tr>
+<tr><td>The Washington Times<small>Leans right</small></td><td>The whole stopgap depends on pausing offensive operations, with Sen. Katie Britt, R-Ala., pressing for more defense money and calling the talks good conversations.</td></tr>
+<tr><td>Fox News<small>Leans right</small></td><td>Earlier coverage featured Thune warning that a shutdown would backfire on Democrats.</td></tr>
+<tr><td>HuffPost<small>Leans left</small></td><td>Republicans stuck with the war through rising gas prices and midterm losses, and a deal could help them get their own priorities, like defense and FAA funding.</td></tr>
+</tbody>
+</table></div>
+<p class="note">Lean labels are our own rough read, not a formal rating.</p>
+
+<h3>What happens next</h3>
+<p>Bill text is expected this weekend, with a Senate procedural vote early in the week. Without a deal, funding lapses at the end of the day Friday. We'll update this story when there's news.</p>
+
+<h3>Sources</h3>
+<ul class="src">
+<li><a href="https://www.washingtonpost.com/business/2026/12/05/government-funding-shutdown-deadline-trump-iran-war/6f811252-f0ad-11f1-9a60-dca748881cec_story.html">AP, via The Washington Post, Dec. 5</a></li>
+<li><a href="https://www.jpost.com/american-politics/article-917226">Reuters, via The Jerusalem Post, Dec. 6</a></li>
+<li><a href="https://www.washingtontimes.com/news/2026/dec/3/negotiations-avert-shutdown-hinge-pausing-war-iran/">The Washington Times, Dec. 3</a></li>
+<li><a href="https://www.foxnews.com/politics/dems-gop-rebels-fail-rein-trumps-iran-war-senate-bigger-battle-looms">Fox News, Nov. 19</a></li>
+<li><a href="https://www.huffpost.com/entry/iran-war-funding-democrats-trump-administration_n_6b107752e4b0d2eeb43609ea">HuffPost, Dec. 2</a></li>
+<li><a href="https://www.yahoo.com/news/politics/articles/thune-funding-text-needed-weekend-204954255.html">Thune on the weekend deadline, Dec. 3</a></li>
+<li><a href="https://www.timesofisrael.com/congress-struggles-to-avert-us-shutdown-as-iran-war-divides-lawmakers/">Reuters on the $350 billion request, via The Times of Israel</a></li>
+<li><a href="https://www.axios.com/2026/11/19/government-shutdown-funding-iran-democrat">Axios on House Democrats, Nov. 19</a></li>
+<li><a href="https://www.13abc.com/2026/12/06/week-ahead-washington-december-6/">Gray DC, Week Ahead in Washington, Dec. 6</a></li>
+</ul>
+</article>
+
+<style>
+.about{max-width:700px;padding-block:28px 12px}
+.about h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:18px}
+.about p{margin:0 0 18px}
+</style>
+<section class="view about" id="how-we-work">
+<h2>About Plain Spoken News</h2>
+<p>Most people get their news from one or two places, and each of those places has a slant. We think you should be able to see the whole picture without reading six websites.</p>
+<p>So that's what we do. For each story, we read coverage from wire services and from outlets that lean left and right. We lay out the facts they agree on, then show how each one framed it. Where something is still unclear or in dispute, we say so instead of picking a side.</p>
+<p>Everything is written in our own words, and every story lists its sources at the bottom so you can check our work.</p>
+<p>If we get something wrong, tell us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>. We'll fix it and note what changed.</p>
+</section>
+</main>
+
+<style>
+footer{border-top:3px double var(--ink);margin-top:36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:20px;font-size:13px;color:var(--soft)}
+</style>
+<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span><span>A newsletter is on the way. For now, follow us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>.</span></div></footer>
+
+<script>
+{
+const views=['latest','shutdown-deadline','how-we-work'];
+const show=()=>{
+  const h=location.hash.slice(1);
+  const v=views.includes(h)?h:'latest';
+  for(const id of views){document.getElementById(id).classList.toggle('on',id===v)}
+  for(const a of document.querySelectorAll('nav a[data-v]')){if(a.dataset.v===v){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}}
+  if(views.includes(h))window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((new Date(2026,11,11)-today)/86400000);
+const cd=document.getElementById('cd'),note=document.getElementById('cdnote');
+if(left>1){cd.textContent=left+' days'}
+else if(left===1){cd.textContent='1 day'}
+else if(left===0){cd.textContent='Today';note.textContent='Funding runs out at the end of today.'}
+else{cd.textContent='Passed';note.textContent='The Dec. 11 deadline has passed. Check back for the latest.'}
+}
+</script>
+</body>
+</html>
