@@ -1,0 +1,80 @@
+/* VOICE a small, serious newspaper, not an app
+   IDEA the front page and inside page of a printed daily: nameplate, rules, columns of type
+   PICTURE the lead story set like a front page, with a ruled "how others covered it" table inside
+   COLOUR newsprint white, black ink, thin grey rules, the Page's amber only as a hairline
+   TYPE Newsreader for headlines and text, Archivo for the small labels
+   LAYOUT nameplate across the top; lead story with a narrow side column; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141618);--ink:light-dark(#151515,#E9E6DF);--soft:light-dark(#5B5B5B,#A9A69F);--rule:light-dark(#D9D6D0,#34373B);--amber:#E3A82B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+.sans{font-family:'Archivo',system-ui,sans-serif}
+h1,h2,h3,.h1,.h2{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;color:var(--soft);padding-block:12px;border-bottom:1px solid var(--rule)}
+.plate{text-align:center;padding:22px 0 14px}
+.plate a{text-decoration:none}
+.plate .h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.plate p{margin:8px 0 0;font-style:italic;color:var(--soft);font-size:17px}
+.dbl{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;font-size:14px;padding-block:6px;border-bottom:1px solid var(--rule)}
+nav a{text-decoration:none;padding:10px 12px}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+
+
+.front{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:0 40px;padding-block:28px 12px}
+.front>div:first-child{border-right:1px solid var(--rule);padding-right:40px}
+.label{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--soft);margin:0 0 8px}
+.front h2{font-size:clamp(32px,4.4vw,50px)}
+.deck{font-size:21px;line-height:1.4;color:var(--soft);margin:14px 0 18px}
+.cols{columns:2 260px;column-gap:32px}
+.cols p{margin:0 0 14px}
+.more{font-weight:700}
+.side h3{font-size:20px;margin-bottom:6px}
+.side .big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
+.side p{font-size:16px;margin:0 0 12px}
+.side hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.morelist{border-top:3px double var(--ink);padding-top:18px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.grid3 a{text-decoration:none;display:block;padding-right:32px;border-right:1px solid var(--rule)}
+.grid3 a:nth-child(3n),.grid3 a:last-child{border-right:0;padding-right:0}
+.grid3 a:nth-child(n+4){border-top:1px solid var(--rule);padding-top:14px}
+.grid3 h3{font-size:22px;margin:4px 0 8px}.grid3 a:hover h3{text-decoration:underline;text-decoration-color:var(--amber)}
+.grid3 p{font-size:16px;color:var(--soft);margin:0 0 12px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3 a,.grid3 a:nth-child(n+4){border-top:0;padding-top:0;border-right:0;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}}
+.arch{max-width:760px;padding-block:28px 12px}.arch .h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:12px}
+.arch ol{list-style:none;padding:0;margin:0}.arch li{border-bottom:1px solid var(--rule);padding:16px 0}
+.arch li a{text-decoration:none}.arch li h3{font-size:24px;margin:4px 0 6px}.arch li p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:760px){.front{grid-template-columns:minmax(0,1fr)}.front>div:first-child{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:20px}}
+
+
+.story{max-width:700px;padding-block:28px 12px}
+.story .h2{font-size:clamp(32px,4.4vw,48px)}
+.by{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 24px}
+.story p{margin:0 0 18px}
+.story h3{font-size:24px;margin:34px 0 12px}
+.tbl{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
+th{text-align:left;font-family:'Archivo',sans-serif;font-size:13px;color:var(--soft);font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+td:first-child{font-weight:700;white-space:nowrap;padding-right:20px}
+td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',sans-serif;font-size:12px}
+.note{font-size:15px;color:var(--soft)}
+.src{font-size:15px;padding-left:1.1em}.src li{margin:5px 0}
+@media(max-width:600px){td:first-child{white-space:normal}}
+
+
+.about{max-width:700px;padding-block:28px 12px}
+.about .h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:18px}
+.about p{margin:0 0 18px}
+
+
+footer{border-top:3px double var(--ink);margin-top:36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:20px;font-size:13px;color:var(--soft)}
+.morelist.after{max-width:1120px;margin-top:28px}
+.h1,.h2{font-weight:700}
+.plate .h1{font-weight:800}

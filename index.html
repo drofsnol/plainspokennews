@@ -1,89 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Plain Spoken News site. Updated by Claude. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plain Spoken News</title>
+<meta name="description" content="News from every side, plainly spoken.">
+<link rel="canonical" href="https://plainspokennews.com/">
+<meta property="og:site_name" content="Plain Spoken News">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plain Spoken News">
+<meta property="og:description" content="News from every side, plainly spoken.">
+<meta property="og:url" content="https://plainspokennews.com/">
+<meta property="og:image" content="https://plainspokennews.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE a small, serious newspaper, not an app
-   IDEA the front page and inside page of a printed daily: nameplate, rules, columns of type
-   PICTURE the lead story set like a front page, with a ruled "how others covered it" table inside
-   COLOUR newsprint white, black ink, thin grey rules, the Page's amber only as a hairline
-   TYPE Newsreader for headlines and text, Archivo for the small labels
-   LAYOUT nameplate across the top; lead story with a narrow side column; one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141618);--ink:light-dark(#151515,#E9E6DF);--soft:light-dark(#5B5B5B,#A9A69F);--rule:light-dark(#D9D6D0,#34373B);--amber:#E3A82B}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
-.sans{font-family:'Archivo',system-ui,sans-serif}
-h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
-.view{display:none}.view.on{display:block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script>{const r={"eisenkot-government": "/2026/12/eisenkot-government/", "shutdown-deadline": "/2026/12/shutdown-deadline/", "schumer-retiring": "/2026/12/schumer-retiring/", "f16-friendly-fire": "/2026/12/f16-friendly-fire/", "arkansas-tornado": "/2026/12/arkansas-tornado/", "fort-hood-execution": "/2026/12/fort-hood-execution/", "november-jobs": "/2026/12/november-jobs/", "hormuz-tankers": "/2026/12/hormuz-tankers/", "huang-hearing": "/2026/12/huang-hearing/", "ar15-supreme-court": "/2026/12/ar15-supreme-court/", "epstein-files-bill": "/2026/12/epstein-files-bill/", "stories": "/stories/", "how-we-work": "/about/"};const go=()=>{const h=location.hash.slice(1);if(r[h])location.replace(r[h]);};go();addEventListener('hashchange',go);}</script>
 </head>
 <body>
-
-<style>
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;color:var(--soft);padding-block:12px;border-bottom:1px solid var(--rule)}
-.plate{text-align:center;padding:22px 0 14px}
-.plate a{text-decoration:none}
-.plate h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.plate p{margin:8px 0 0;font-style:italic;color:var(--soft);font-size:17px}
-.dbl{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:6px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;font-size:14px;padding-block:6px;border-bottom:1px solid var(--rule)}
-nav a{text-decoration:none;padding:10px 12px}
-nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px}
-</style>
 <header class="wrap">
-<div class="top sans"><span>Monday, December 7, 2026</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
-<div class="plate"><a href="#latest"><h1>Plain Spoken News</h1></a><p>Say what we mean. Mean what we say.</p></div>
+<div class="top sans"><span id="today">Monday, December 7, 2026</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
+<div class="plate"><a href="/"><div class="h1">Plain Spoken News</div></a><p>Say what we mean. Mean what we say.</p></div>
 <div class="dbl"></div>
-<nav class="sans" aria-label="Main"><a href="#latest" data-v="latest">Front page</a><a href="#stories" data-v="stories">All stories</a><a href="#how-we-work" data-v="how-we-work">About us</a></nav>
+<nav class="sans" aria-label="Main"><a href="/" aria-current="page">Front page</a><a href="/stories/">All stories</a><a href="/about/">About us</a></nav>
 </header>
-
-<style>
-.front{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:0 40px;padding-block:28px 12px}
-.front>div:first-child{border-right:1px solid var(--rule);padding-right:40px}
-.label{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--soft);margin:0 0 8px}
-.front h2{font-size:clamp(32px,4.4vw,50px)}
-.deck{font-size:21px;line-height:1.4;color:var(--soft);margin:14px 0 18px}
-.cols{columns:2 260px;column-gap:32px}
-.cols p{margin:0 0 14px}
-.more{font-weight:700}
-.side h3{font-size:20px;margin-bottom:6px}
-.side .big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
-.side p{font-size:16px;margin:0 0 12px}
-.side hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
-.morelist{border-top:3px double var(--ink);padding-top:18px;margin-top:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
-.grid3 a{text-decoration:none;display:block;padding-right:32px;border-right:1px solid var(--rule)}
-.grid3 a:nth-child(3n),.grid3 a:last-child{border-right:0;padding-right:0}
-.grid3 a:nth-child(n+4){border-top:1px solid var(--rule);padding-top:14px}
-.grid3 h3{font-size:22px;margin:4px 0 8px}.grid3 a:hover h3{text-decoration:underline;text-decoration-color:var(--amber)}
-.grid3 p{font-size:16px;color:var(--soft);margin:0 0 12px}
-@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3 a,.grid3 a:nth-child(n+4){border-top:0;padding-top:0;border-right:0;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}}
-.arch{max-width:760px;padding-block:28px 12px}.arch h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:12px}
-.arch ol{list-style:none;padding:0;margin:0}.arch li{border-bottom:1px solid var(--rule);padding:16px 0}
-.arch li a{text-decoration:none}.arch li h3{font-size:24px;margin:4px 0 6px}.arch li p{margin:0;color:var(--soft);font-size:16px}
-@media(max-width:760px){.front{grid-template-columns:minmax(0,1fr)}.front>div:first-child{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:20px}}
-</style>
 <main class="wrap">
-<section class="view" id="latest">
 <div class="front">
 <div>
 <p class="label sans">Congress</p>
-<h2><a href="#shutdown-deadline" style="text-decoration:none">Shutdown talks hinge on the Iran war as Friday deadline nears</a></h2>
+<h2><a href="/2026/12/shutdown-deadline/" style="text-decoration:none">Shutdown talks hinge on the Iran war as Friday deadline nears</a></h2>
 <p class="deck">Republicans want more money for the Pentagon. Democrats want limits on offensive operations. A deal trading one for the other could be written this weekend.</p>
 <div class="cols">
 <p>Congress has until the end of Friday, Dec. 11, to keep the government open, and the holdup isn't the usual fight over spending levels. It's the war with Iran.</p>
 <p>Senate Democrats, led by Tammy Duckworth of Illinois and Tim Kaine of Virginia, want any funding bill to cut off money for offensive operations against Iran. Republicans want billions more for the military, including money to replace munitions used up in the fighting.</p>
 <p>Senate Majority Leader John Thune said he hopes to have bill text by the end of the weekend, with a first vote early next week.</p>
-<p><a class="more" href="#shutdown-deadline">Read the full story and how each outlet covered it</a></p>
+<p><a class="more" href="/2026/12/shutdown-deadline/">Read the full story and how each outlet covered it</a></p>
 </div>
 </div>
 <aside class="side">
@@ -92,514 +45,11 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--a
 <p id="cdnote">Funding runs out at the end of Friday, Dec. 11.</p>
 <hr>
 <h3>About Plain Spoken</h3>
-<p>We read the same story in several outlets, left, right and in between, and tell you where they agree and where they don't. <a href="#how-we-work">How we do it</a></p>
+<p>We read the same story in several outlets, left, right and in between, and tell you where they agree and where they don't. <a href="/about/">How we do it</a></p>
 </aside>
 </div>
-<div class="morelist">
-<p class="label sans">More stories</p>
-<div class="grid3">
-<a href="#eisenkot-government"><span class="label sans">World · Dec. 7</span><h3>Eisenkot says he has a government to replace Netanyahu. Now the Knesset votes.</h3><p>A confidence vote could come this week. It hinges on support from Arab-led parties.</p></a>
-<a href="#schumer-retiring"><span class="label sans">Congress · Dec. 6</span><h3>Schumer won't seek reelection in 2028</h3><p>His exit opens two races: his New York Senate seat and the top Democratic job.</p></a>
-<a href="#f16-friendly-fire"><span class="label sans">Military · Dec. 6</span><h3>U.S. jet near Hormuz was downed by another U.S. aircraft, military says</h3><p>The pilot is safe. The military calls it a preliminary finding.</p></a>
-<a href="#arkansas-tornado"><span class="label sans">Weather · Dec. 6</span><h3>Tornado tears through Siloam Springs, Ark., as storms sweep the South</h3><p>More than 200 buildings were damaged and dozens hurt. No one was killed.</p></a>
-<a href="#fort-hood-execution"><span class="label sans">Justice · Dec. 5</span><h3>Fort Hood gunman executed by firing squad, the military's first execution since 1961</h3><p>Nidal Hasan was put to death at the base where he killed 13 people in 2009.</p></a>
-<a href="#november-jobs"><span class="label sans">Economy · Dec. 4</span><h3>Employers cut 6,000 jobs in November, but unemployment dipped to 4%</h3><p>The jobless rate fell mostly because people stopped looking for work.</p></a>
-</div>
-<p><a class="more sans" href="#stories">All stories</a></p>
-</div>
-</section>
-
-<style>
-.story{max-width:700px;padding-block:28px 12px}
-.story h2{font-size:clamp(32px,4.4vw,48px)}
-.by{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 24px}
-.story p{margin:0 0 18px}
-.story h3{font-size:24px;margin:34px 0 12px}
-.tbl{overflow-x:auto;margin:8px 0 18px}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
-th{text-align:left;font-family:'Archivo',sans-serif;font-size:13px;color:var(--soft);font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
-td{vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
-td:first-child{font-weight:700;white-space:nowrap;padding-right:20px}
-td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',sans-serif;font-size:12px}
-.note{font-size:15px;color:var(--soft)}
-.src{font-size:15px;padding-left:1.1em}.src li{margin:5px 0}
-@media(max-width:600px){td:first-child{white-space:normal}}
-</style>
-<article class="view story" id="shutdown-deadline">
-<p class="label sans">Congress</p>
-<h2>Shutdown talks hinge on the Iran war as Friday deadline nears</h2>
-<p class="by sans">Plain Spoken News · Updated Dec. 6, 2026, 11 p.m. Central</p>
-
-<p>Congress has until the end of Friday, Dec. 11, to pass a funding bill, or much of the federal government shuts down. Both parties say they don't want that. What's holding things up is the war with Iran.</p>
-<p>The deal taking shape is a trade. Democrats would agree to more money for the Pentagon, including funds to restock munitions. In return, the bill would bar spending on offensive operations against Iran. Defensive work, like escorting ships through the Strait of Hormuz, would go on.</p>
-<p>Senate Majority Leader John Thune, R-S.D., said negotiators need to release the bill text this weekend to make the deadline, and he has lined up a procedural vote early next week. Republicans hold both chambers until January, but if every Republican votes yes, the bill still needs about seven Senate Democrats.</p>
-
-<h3>Where it gets complicated</h3>
-<p>The biggest sticking point is the naval blockade of Iranian ports. Sens. Tammy Duckworth and Tim Kaine, who wrote the Democrats' proposal, say a blockade is an offensive operation and should be covered. Republicans haven't agreed to that.</p>
-<p>It's also not clear how much the limits would actually restrict. "Presidents have a lot of loopholes," Sen. Kevin Cramer, R-N.D., said, according to Reuters. And the size of the Pentagon money is still open. The White House had asked for about $350 billion in new spending, which Democrats opposed.</p>
-<p>House Democrats are another question mark. Many of them said last month they didn't want to force a shutdown over the war.</p>
-
-<h3>How others covered it</h3>
-<p>The facts above show up in nearly every report. What changes is the emphasis.</p>
-<div class="tbl"><table>
-<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
-<tbody>
-<tr><td>AP<small>Wire service</small></td><td>Democrats see new leverage after the midterms, and Republicans are open to a deal.</td></tr>
-<tr><td>Reuters<small>Wire service</small></td><td>Both sides sounded hopeful Thursday while blaming each other. Republicans said Democrats would shut down the government over the war; Democrats said Republicans rubber-stamp the president.</td></tr>
-<tr><td>The Washington Times<small>Leans right</small></td><td>The whole stopgap depends on pausing offensive operations, with Sen. Katie Britt, R-Ala., pressing for more defense money and calling the talks good conversations.</td></tr>
-<tr><td>Fox News<small>Leans right</small></td><td>Earlier coverage featured Thune warning that a shutdown would backfire on Democrats.</td></tr>
-<tr><td>HuffPost<small>Leans left</small></td><td>Republicans stuck with the war through rising gas prices and midterm losses, and a deal could help them get their own priorities, like defense and FAA funding.</td></tr>
-</tbody>
-</table></div>
-<p class="note">Lean labels are our own rough read, not a formal rating.</p>
-
-<h3>What happens next</h3>
-<p>Bill text is expected this weekend, with a Senate procedural vote early in the week. Without a deal, funding lapses at the end of the day Friday. We'll update this story when there's news.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.washingtonpost.com/business/2026/12/05/government-funding-shutdown-deadline-trump-iran-war/6f811252-f0ad-11f1-9a60-dca748881cec_story.html">AP, via The Washington Post, Dec. 5</a></li>
-<li><a href="https://www.jpost.com/american-politics/article-917226">Reuters, via The Jerusalem Post, Dec. 6</a></li>
-<li><a href="https://www.washingtontimes.com/news/2026/dec/3/negotiations-avert-shutdown-hinge-pausing-war-iran/">The Washington Times, Dec. 3</a></li>
-<li><a href="https://www.foxnews.com/politics/dems-gop-rebels-fail-rein-trumps-iran-war-senate-bigger-battle-looms">Fox News, Nov. 19</a></li>
-<li><a href="https://www.huffpost.com/entry/iran-war-funding-democrats-trump-administration_n_6b107752e4b0d2eeb43609ea">HuffPost, Dec. 2</a></li>
-<li><a href="https://www.yahoo.com/news/politics/articles/thune-funding-text-needed-weekend-204954255.html">Thune on the weekend deadline, Dec. 3</a></li>
-<li><a href="https://www.timesofisrael.com/congress-struggles-to-avert-us-shutdown-as-iran-war-divides-lawmakers/">Reuters on the $350 billion request, via The Times of Israel</a></li>
-<li><a href="https://www.axios.com/2026/11/19/government-shutdown-funding-iran-democrat">Axios on House Democrats, Nov. 19</a></li>
-<li><a href="https://www.13abc.com/2026/12/06/week-ahead-washington-december-6/">Gray DC, Week Ahead in Washington, Dec. 6</a></li>
-</ul>
-</article>
-
-<article class="view story" id="schumer-retiring">
-<p class="label sans">Congress</p>
-<h2>Schumer won't seek reelection in 2028, setting up two Democratic succession fights</h2>
-<p class="by sans">Plain Spoken News · Updated Dec. 7, 2026</p>
-
-<p>Senate Democratic leader Chuck Schumer of New York said Sunday that he will not run for a sixth term in 2028. The announcement came five days after his colleagues chose him to lead the Senate's new Democratic majority. It starts two races at once: one for his Senate seat and one for the top Democratic job in the chamber.</p>
-<p>Schumer, 76, first disclosed the decision in an interview with The New York Times published early Sunday. He then confirmed it on social media and at a news conference at the World Trade Center in Manhattan. "This is where we pass the baton," he told reporters, according to the Associated Press. He plans to serve out his term, which runs through Jan. 3, 2029, and will spend his final two years as majority leader.</p>
-
-<h3>How we got here</h3>
-<p>Schumer has never lost an election. He won a seat in the New York State Assembly in 1974, was elected to the U.S. House from Brooklyn in 1980 at age 29, and defeated Republican Sen. Alfonse D'Amato in 1998. He became the Senate's Democratic leader in 2017. He served as majority leader from 2021 to 2025, when the chamber was split 50-50.</p>
-<p>His standing with his party's left wing slipped in recent years. In 2025, some progressive groups and voters called for his removal after he voted with Republicans to keep the government open, and he also faced criticism over his positions on the war in Gaza. Many expected him to face a 2028 primary challenge from Rep. Alexandria Ocasio-Cortez.</p>
-<p>The Nov. 3 midterms changed his position. Democrats flipped nine Senate seats and will hold a 56-44 majority in January. On Tuesday, Dec. 1, Schumer beat back a challenge from Sen. Chris Van Hollen of Maryland, 38-12. CBS News called it the first contested race for Senate Democratic leader in three decades.</p>
-<p>Schumer said he gave colleagues no promise to retire in exchange for their votes. Still, AP reported that most Democratic senators clearly expected him to step aside after this Congress.</p>
-
-<h3>Why he says he is leaving</h3>
-<p>Schumer gave three reasons. He believes Democrats now have a chance to defeat what he calls Trumpism. He wants to make way for a new generation of Democratic leaders. And he and his wife, Iris Weinshall, decided 2028 was their time for a change. He told reporters that talking with friends and with his younger brother, who retired from a law firm job, convinced him there is life after the Senate, CBS News reported.</p>
-<p>He also laid out an agenda for his last two years. According to AP and Reuters, it includes raising the federal minimum wage, lowering health care costs, reversing cuts to health insurance subsidies and Medicaid, rolling back some tariffs, lowering fuel prices, ending the Iran war, and setting guardrails on artificial intelligence. Reuters noted that President Trump has said he will not hesitate to veto bills he opposes.</p>
-
-<h3>How each side responded</h3>
-<p>Democrats were largely complimentary. Ocasio-Cortez put out a statement praising Schumer's record and saying she looks forward to working with him, but she did not say whether she will run for his seat. On NBC's "Meet the Press," Sen. Elizabeth Warren said Ocasio-Cortez would make a terrific senator, and Van Hollen said he would like to see her run. Rep. Pat Ryan of New York also praised Schumer. Fox News, citing PBS NewsHour, reported that Ryan is considering a Senate bid.</p>
-<p>Republicans criticized Schumer and saw a chance in his exit. Republican National Committee press secretary Natalie Baldassarre said Schumer is now free to pursue what she called the socialists' agenda until his last day, according to Reuters. Sen. Tim Scott of South Carolina, who led the GOP's Senate election effort this cycle, said on Fox News that he wants to "turn New York red."</p>
-
-<h3>Where it gets complicated</h3>
-<p>New York has not elected a Republican senator since D'Amato won reelection in 1992, and Fox News' own analysis called a GOP win there uphill. The biggest open question is whether Ocasio-Cortez runs for the Senate, runs for president, or does neither, and she has not said. No one has formally announced a campaign on either side.</p>
-<p>The leadership race is also unsettled. AP reported that Sen. Brian Schatz of Hawaii, chosen last week as the No. 2 Senate Democrat, is an early front-runner, but Van Hollen or another progressive could also run.</p>
-
-<h3>How others covered it</h3>
-<p>Every outlet reported the same basic facts. The difference was in what they put first.</p>
-<div class="tbl"><table>
-<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
-<tbody>
-<tr><td>AP<small>Wire service</small></td><td>Generational change after a failed bid to oust him as leader.</td></tr>
-<tr><td>Reuters<small>Wire service</small></td><td>A nearly five-decade career capped by two years as majority leader.</td></tr>
-<tr><td>CBS News<small>Leans left</small></td><td>His 50-year career, from the state Assembly to majority leader.</td></tr>
-<tr><td>Fox News<small>Leans right</small></td><td>The open New York seat and Ocasio-Cortez's choice.</td></tr>
-</tbody>
-</table></div>
-<p class="note">Lean labels are our own rough read, not a formal rating.</p>
-
-<h3>What happens next</h3>
-<p>Schumer becomes majority leader when the new Congress convenes in January. The New York Senate race and the contest to succeed him as Democratic leader will play out over the next two years. His seat is on the ballot in the November 2028 election.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.kob.com/ap-top-news/senate-democratic-leader-chuck-schumer-wont-run-in-2028-ending-a-career-thats-shaped-his-party/">Associated Press (via KOB 4), Dec. 6</a></li>
-<li><a href="https://www.reuters.com/world/us/senator-chuck-schumer-retire-2028-nyt-reports-2026-12-06/">Reuters, Dec. 6</a></li>
-<li><a href="https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/">CBS News, Dec. 6</a></li>
-<li><a href="https://www.foxnews.com/politics/schumers-retirement-opens-door-high-profile-new-york-senate-race">Fox News, on the open seat, Dec. 6</a></li>
-<li><a href="https://www.foxnews.com/politics/hitchhikers-guide-how-schumers-retirement-really-about-ocasio-cortez">Fox News, on Ocasio-Cortez, Dec. 6</a></li>
-<li><a href="https://www.npr.org/2026/12/06/g-s1-157724/senate-democratic-leader-chuck-schumer-says-he-will-not-seek-reelection-in-2028">NPR, Dec. 6</a></li>
-<li><a href="https://washingtontimes.com/news/2026/dec/6/schumer-not-run-reelection-2028-creating-open-race-new-york-senate">The Washington Times, Dec. 6</a></li>
-</ul>
-</article>
-
-<article class="view story" id="hormuz-tankers">
-<p class="label sans">World</p>
-<h2>Iran says three tankers hit mines in the Strait of Hormuz</h2>
-<p class="by sans">Plain Spoken News · Dec. 4, 2026</p>
-
-<p>Iran's Revolutionary Guard navy said Friday on state TV that three oil tankers struck mines in the Strait of Hormuz starting Thursday night, causing explosions and fires. It said two more tankers turned back toward the Persian Gulf. It didn't name the ships or say anything about their crews, and no one outside Iran has confirmed the incidents.</p>
-<p>Treat it as a claim for now. The U.S. military said in late November that it had cleared Iranian mines from all international shipping lanes in the strait, and it has disputed at least one earlier Iranian mine claim, saying that ship was hit by a missile and drone instead. Iran says the ships hit were using routes it hasn't approved.</p>
-<p>Oil markets shrugged it off. Brent crude actually moved lower after the reports, and tankers escorted by the U.S. military are still carrying oil out of the region.</p>
-<p>Reuters, AP and IranWire all reported the claim the same way: as unverified. AP noted Iran was hosting a summit of its Eurasian neighbors the same day.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://spectrumlocalnews.com/us/snplus/international/2026/12/04/tankers-struck-mines-strait-of-hormuz">AP, via Spectrum News, Dec. 4</a></li>
-<li><a href="https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/">Reuters, via gCaptain, Dec. 4</a></li>
-<li><a href="https://iranwire.com/en/news/161153-irgc-says-three-tankers-hit-mines-in-hormuz-as-two-more-turn-back/">IranWire, Dec. 4</a></li>
-<li><a href="https://engine.online/news/middle-east-war-oil-unbothered-by-attacks-on-commercial-vessels-8509">Engine, on oil prices, Dec. 4</a></li>
-<li><a href="https://oilprice.com/Energy/Energy-General/Oil-Markets-Shrug-Off-Renewed-Military-Escalation-in-the-Strait-of-Hormuz.amp.html">OilPrice.com, on the U.S. mine-clearing claim</a></li>
-<li><a href="https://gulfnews.com/world/mena/us-disputes-iran-mine-claim-says-el-gaia-crude-oil-tanker-was-hit-by-iranian-missile-and-drone-instead-1.500674671">Gulf News, on the U.S. disputing an earlier claim</a></li>
-</ul>
-</article>
-
-<article class="view story" id="huang-hearing">
-<p class="label sans">Business</p>
-<h2>Nvidia's CEO admits chips were smuggled to China</h2>
-<p class="by sans">Plain Spoken News · Dec. 3, 2026</p>
-
-<p>Nvidia CEO Jensen Huang told the Senate Banking Committee on Thursday that computers containing Nvidia's advanced AI chips have been smuggled into China. He had long denied it, and this was the first time he said so in public. He also said Nvidia has followed the law and has never sold restricted chips to a customer it believed was passing them to China.</p>
-<p>The hearing ran more than three hours, and Huang was the only witness. It was his first public testimony since he returned as CEO, and it came after a closed-door session earlier in the week that left lawmakers frustrated. Senators from both parties were sharply critical of him.</p>
-
-<h3>How we got here</h3>
-<p>The questions center on Megaspeed, a Singapore company that bought billions of dollars' worth of Nvidia products and is under investigation for smuggling chips to China. A former top Megaspeed executive, Alice Huang (no relation), had a relationship with Jensen Huang. U.S. officials say she had contact with Chinese intelligence.</p>
-<p>The Commerce Department asked Nvidia for its Megaspeed sales records in May 2025, and Nvidia put Megaspeed on its no-sell list the next month. Last month, Huang stepped down as CEO for about 11 days amid reports about the relationship, then returned after President Trump backed him. Nvidia's stock jumped about 30% the day he came back, but it has fallen more than a quarter over the past month.</p>
-
-<h3>What Huang said</h3>
-<p>He said Nvidia's supply chain is so complex that tracing where every chip ends up is difficult, if not impossible, and that smuggling happens further down the line, not from Nvidia's own shipments. He said he still doesn't believe Megaspeed itself diverted chips. Nvidia visited Megaspeed's data centers in Malaysia and found nothing, he said, though he admitted the company hasn't yet looked into all of Megaspeed's affiliates and is learning about them in real time.</p>
-<p>On Singapore, he said about 22% of Nvidia's chips are billed there, but much of that hardware actually ends up in the United States. Nvidia stopped breaking out Singapore figures last year, shortly after it blacklisted Megaspeed. Huang denied that was a cover-up.</p>
-<p>He said he did not disclose the relationship with Alice Huang to Nvidia's board or the government, on his lawyers' advice, and that he never received a warning briefing about her from U.S. intelligence. He said he doesn't believe she was a spy and called her claims of easy access to Nvidia chips boasting. He also admitted a separate affair with a senior Nvidia employee, which he called a code of conduct violation and the reason he resigned.</p>
-<p>In closing, he said he hadn't seen clearly how central Nvidia had become to geopolitics, that he made serious mistakes, and that he was sorry. He said Nvidia's chief security officer now reports directly to him.</p>
-
-<h3>What senators pressed on</h3>
-<ul class="src" style="font-size:17px">
-<li><b>Whether he was trying.</b> Sen. Dave McCormick, R-Pa., asked who Nvidia's Singapore customers were. When Huang said tracking customers' customers is hard, McCormick asked whether Nvidia had even tried.</li>
-<li><b>Honesty.</b> Sen. Elizabeth Warren, D-Mass., the committee's top Democrat, accused Huang of lying about what he knew. Sen. Pete Ricketts, R-Neb., said he didn't believe him and floated subpoenaing Nvidia's board. Chair Tim Scott, R-S.C., said he'd take that seriously.</li>
-<li><b>Judgment.</b> Sen. Katie Britt, R-Ala., said his explanation that he'd been naive didn't add up. Sen. John Kennedy, R-La., questioned why Huang got his job back while the employee in the affair was reportedly on leave.</li>
-<li><b>China.</b> Sen. Jim Banks, R-Ind., had Huang list his meetings with Chinese leaders and said Nvidia spent $5 million lobbying against his chip bill. Huang argued Nvidia should still be allowed to sell older chips there, saying cutting China off entirely would hand it much of the world market.</li>
-<li><b>Ties to the administration.</b> Democrats asked about Nvidia's $1 million inauguration donation and a $25 million donation for the White House ballroom. Huang said Trump has not profited from Nvidia's business and that neither Trump nor Commerce Secretary Howard Lutnick ever discussed Trump's Nvidia stake with him. Sen. Raphael Warnock, D-Ga., said the reinstatement showed one set of rules for billionaires.</li>
-<li><b>Reporting the relationship.</b> Sen. Catherine Cortez Masto, D-Nev., pushed back on his lawyers' advice not to report it. Sen. Lisa Blunt Rochester, D-Del., asked for access to the devices Alice Huang had used. Huang said he'd cooperate.</li>
-</ul>
-
-<h3>Where it gets complicated</h3>
-<p>The two parties were united in their anger but aimed it in different places. Republicans mostly focused on national security and Huang's judgment. Democrats also went after the Trump administration, including how the Commerce Department handled Nvidia's export approvals. Lutnick's department approves those sales, and his family has investments in Nvidia.</p>
-<p>The president weighed in during the hearing. In a Truth Social post he called Huang the Babe Ruth of the chip industry, criticized Warren and Sen. Richard Blumenthal, and said that if the investigation finds nothing important, Huang should be allowed to move on. A federal investigation is still open.</p>
-
-<h3>How others covered it</h3>
-<div class="tbl"><table>
-<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
-<tbody>
-<tr><td>AP<small>Wire service</small></td><td>A bipartisan grilling, and the vote to subpoena Lutnick if he skips a Dec. 17 hearing.</td></tr>
-<tr><td>NPR<small>Public radio</small></td><td>Huang's first public admission of smuggling after long denying it.</td></tr>
-<tr><td>Fox News<small>Leans right</small></td><td>A Republican lawmaker's charge of "willful blindness" on national security.</td></tr>
-<tr><td>The Daily Signal<small>Leans right</small></td><td>Rare bipartisan agreement, and a request for Huang to appear at a classified House hearing.</td></tr>
-<tr><td>Axios<small>Center</small></td><td>Warren's sharpest exchanges, and a tougher tone from Republican Chair Tim Scott.</td></tr>
-<tr><td>TIME<small>News magazine</small></td><td>Senators' doubts about Huang's claims that he didn't know.</td></tr>
-</tbody>
-</table></div>
-<p class="note">Lean labels are our own rough read, not a formal rating.</p>
-
-<h3>What happens next</h3>
-<p>The committee voted to subpoena Lutnick if he doesn't show for a public hearing on Dec. 17. The House Intelligence Committee has asked Huang to testify in a classified session, but no date is set. Nvidia says it's working with federal investigators.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.boston25news.com/news/latest-jensen-huang/LOVW6NFZL467DHDMBCVKNQV4LY/">AP live updates, via Boston 25, Dec. 3</a></li>
-<li><a href="https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony">NPR, Dec. 3</a></li>
-<li><a href="https://axios.com/2026/12/03/jensen-huang-hearing">Axios, Dec. 3</a></li>
-<li><a href="https://time.com/article/2026/12/03/jensen-huang-hearing-highlights-takeaways/">TIME, Dec. 3</a></li>
-<li><a href="https://www.foxnews.com/live-news/nvidia-jensen-huang-ai-trump-december-2">Fox News, Dec. 2–3</a></li>
-<li><a href="https://www.dailysignal.com/?p=266949">The Daily Signal</a></li>
-<li><a href="https://www.spokesman.com/stories/2026/dec/03/lawmakers-incensed-with-huangs-testimony-at-senate/">The Spokesman-Review, Dec. 3</a></li>
-<li><a href="https://thebusinessjournal.com/nvidia-senate-hearing-security-concerns/">The Business Journal, on the 2025 Commerce request</a></li>
-<li><a href="https://analyticsindiamag.com/ai-trends/the-jensen-huang-tragicomedy-ft-the-us-senate">Analytics India Magazine, on the Malaysia site visits</a></li>
-<li><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/">Full transcript, Tech Policy Press</a></li>
-</ul>
-</article>
-
-<article class="view story" id="f16-friendly-fire">
-<p class="label sans">Military</p>
-<h2>U.S. jet near Hormuz was downed by another U.S. aircraft, military says</h2>
-<p class="by sans">Plain Spoken News · Dec. 6, 2026</p>
-
-<p>The U.S. Air Force F-16 that went down near the Strait of Hormuz on Friday was mistakenly targeted by another American aircraft, U.S. Central Command said Sunday. The pilot ejected, was picked up by an unmanned surface vessel, and is in good condition.</p>
-<p>Central Command called it a preliminary finding and said a full investigation is underway. It said the incident happened in a fast-moving situation, after Iran's Revolutionary Guard launched several drone and missile threats at commercial ships and U.S. forces in the area.</p>
-<p>The military's statement said the pilot ejected because of "incorrect targeting." It didn't say whether the jet was actually hit. Iran's military had claimed a day earlier that the F-16 was struck by a missile fired from another U.S. F-16.</p>
-<p>It's not the first incident of its kind in this war. In March, three U.S. F-15E jets were shot down over Kuwait by a Kuwaiti fighter in what the U.S. called friendly fire. All six crew members survived. A partial ceasefire has been in place since April, but U.S. and Iranian forces still trade fire around the strait.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/">CBS News, Dec. 6</a></li>
-<li><a href="https://www.airandspaceforces.com/us-air-force-f-16-downed-near-iran-pilot-rescued-drone-boat/">Air &amp; Space Forces Magazine, Dec. 4</a></li>
-<li><a href="https://www.malaymail.com/news/world/2026/12/07/us-pilot-ejected-after-likely-incorrect-targeting-by-allied-aircraft/246276">AFP, via Malay Mail, on Iran's claim, Dec. 7</a></li>
-<li><a href="https://www.latintimes.com/centcom-us-aircraft-mistakenly-targeted-f16-hormuz-602316">Latin Times, Dec. 6</a></li>
-<li><a href="https://www.pbs.org/newshour/world/u-s-says-kuwait-mistakenly-downed-3-american-jets-during-iranian-attacks-all-crew-safely-ejected">AP, via PBS, on the March Kuwait incident</a></li>
-</ul>
-</article>
-
-<article class="view story" id="arkansas-tornado">
-<p class="label sans">Weather</p>
-<h2>Tornado tears through Siloam Springs, Ark., as storms sweep the South</h2>
-<p class="by sans">Plain Spoken News · Dec. 6, 2026</p>
-
-<p>A tornado hit Siloam Springs, Arkansas, a city of fewer than 25,000 near the Oklahoma line, at about 12:30 a.m. Sunday. It damaged or destroyed more than 200 buildings. Police said 25 to 30 people were taken for treatment, and the interim fire chief later said 36 were treated at a nearby hospital. No one was killed.</p>
-<p>Police counted 10 single-family homes, seven businesses and 35 apartment units destroyed. The National Weather Service said the damage was consistent with an EF3 tornado. Gov. Sarah Huckabee Sanders declared a state of emergency to speed up aid.</p>
-<p>The same storm system brought tornadoes to Alabama, Louisiana, Texas and Mississippi on Sunday. One destroyed about 10 houses in Burkburnett, Texas. By evening, tornado watches and warnings covered parts of Georgia, Alabama, Louisiana, Mississippi and Tennessee, and tens of thousands of homes and businesses lost power. Tornadoes had also touched down in Alabama and Georgia on Friday.</p>
-<p>December tornadoes aren't common, but they happen when unusually warm, humid air from the Gulf runs into a cold front, which is what forecasters said was going on here.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.pbs.org/newshour/nation/tornado-injures-at-least-25-in-arkansas-as-dangerous-storm-system-pushes-across-south">AP, via PBS, Dec. 6</a></li>
-<li><a href="https://kesq.com/cnn-weather-environment/2026/12/06/arkansas-governor-declares-state-of-emergency-after-tornado-tears-through-siloam-springs/">CNN, via KESQ, Dec. 6</a></li>
-<li><a href="https://www.cbsnews.com/news/severe-weather-tornado-arkansas-louisiana-texas/">CBS News, Dec. 6</a></li>
-<li><a href="https://www.wavy.com/news/national/ap-us-news/ap-national-weather-service-tornado-warnings-issued-as-storms-hit-mississippi/">AP, Sunday evening update</a></li>
-<li><a href="https://www.foxweather.com/weather-news/deadly-cross-country-storm-severe-rain-flood-east">Fox Weather, on Friday's tornadoes</a></li>
-</ul>
-</article>
-
-<article class="view story" id="fort-hood-execution">
-<p class="label sans">Justice</p>
-<h2>Fort Hood gunman executed by firing squad, the military's first execution since 1961</h2>
-<p class="by sans">Plain Spoken News · Dec. 5, 2026</p>
-
-<p>Nidal Hasan, the former Army psychiatrist who killed 13 people and wounded 32 at Fort Hood, Texas, in 2009, was executed by firing squad at the same base at 1:15 p.m. Saturday. He was 56.</p>
-<p>It was the first execution carried out by the U.S. military since 1961, and the first by firing squad since 1945, when a soldier was shot for desertion during World War II. According to reporters present, Hasan said nothing before the order to fire. The Army said about 55 victims and family members were among the witnesses.</p>
-
-<h3>How it got here</h3>
-<p>A military jury convicted Hasan in 2013 and sentenced him to death. He represented himself at trial, admitted he was the shooter and said he acted to protect Muslim fighters overseas. The Supreme Court declined to review his conviction in 2025. President Trump approved the death sentence in October, after Defense Secretary Pete Hegseth recommended it, and the Army set the date.</p>
-<p>His lawyers argued he still had a right to challenge the case in civilian court. A federal judge briefly delayed the execution, but an appeals court reversed that. The Supreme Court declined to step in on Friday, and his last appeals were turned down Saturday, minutes before the execution.</p>
-
-<h3>Reaction</h3>
-<p>Hegseth said the execution showed there are serious consequences for such attacks. The Pentagon had planned to livestream it, but Trump called that off after criticism from elected officials and others.</p>
-<p>Victims' families were not of one mind. The mother of Pfc. Michael Pearson, who was killed in the attack, traveled to Texas to be with other survivors but chose not to watch. Pearson's older brother, who opposes the death penalty, stayed away. He wrote Hasan a letter of forgiveness years ago.</p>
-<p>Coverage was largely factual across outlets. The Salt Lake Tribune and NBC focused on the scene and the final legal fight. The Hill and Al Jazeera led with the Supreme Court's refusal to intervene. Right-leaning outlets such as Just the News described Hasan as a convicted terrorist in their headlines.</p>
-<p>Three other people remain on military death row, according to the Death Penalty Information Center.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.sltrib.com/news/2026/12/05/fort-hood-shooter-is-executed-by/">The Salt Lake Tribune, Dec. 5</a></li>
-<li><a href="https://www.nbcnews.com/politics/national-security/fort-hood-gunman-set-executed-firing-squad-site-2009-mass-shooting-rcna612830">NBC News, Dec. 5</a></li>
-<li><a href="https://thehill.com/regulation/court-battles/6260119-supreme-court-firing-squad-execution-foot-hood-shooter-nidal-hasan/">The Hill, Dec. 4</a></li>
-<li><a href="https://www.aljazeera.com/news/2026/12/4/nidal-hasan-execution-to-proceed-after-us-supreme-court-denies-appeal">Al Jazeera, Dec. 4</a></li>
-<li><a href="https://www.army.mil/article/295989/army_sets_execution_date_for_convicted_murderer_nidal_hasan">U.S. Army, Oct. 7</a></li>
-<li><a href="https://justthenews.com/government/security/army-says-fort-hood-terrorist-shooter-will-be-executed-firing-squad-december">Just the News, Oct. 6</a></li>
-</ul>
-</article>
-
-<article class="view story" id="november-jobs">
-<p class="label sans">Economy</p>
-<h2>Employers cut 6,000 jobs in November, but unemployment dipped to 4%</h2>
-<p class="by sans">Plain Spoken News · Dec. 4, 2026</p>
-
-<p>The U.S. economy lost 6,000 jobs in November, the Labor Department said Friday. Economists had expected a gain of roughly 86,000 to 90,000, and even the gloomiest forecast was for growth. It's the second month of job losses since July.</p>
-<p>The unemployment rate went the other way, falling to 4.0% from 4.1%, its lowest since January 2025. That sounds like good news, but most of the drop came from people leaving the labor force rather than finding work. The share of adults working or looking for work slipped to 61.8%.</p>
-
-<h3>The details</h3>
-<p>Revisions made the picture weaker. September's gain was cut from 60,000 to just 3,000, and October's from 165,000 to 144,000, a combined 78,000 fewer jobs than first reported. Over the past three months, the economy has added an average of about 47,000 jobs a month.</p>
-<p>Health care added 17,000 jobs and manufacturing 13,000. Leisure and hospitality lost about 31,000, couriers and messengers 22,000, and government payrolls fell by 12,000. Average hourly pay rose 0.2% for the month and 3.0% over the year.</p>
-
-<h3>Where it gets complicated</h3>
-<p>Economists disagree on how worried to be. Some say slower immigration and more retirements mean the economy doesn't need many new jobs to keep unemployment low. Some estimates put that break-even number near zero. Others see a hiring slump: one economist called it "no-hire November."</p>
-<p>The report also complicates next week's Federal Reserve meeting on Dec. 8 and 9. Inflation has stayed above the Fed's 2% target for years, and markets still expect a quarter-point rate increase. Some analysts said one weak month shouldn't change that. Others said it strengthens the case to hold off.</p>
-<p>President Trump said Thursday that Fed Chair Kevin Warsh had called to praise the economy, and he predicted Warsh would use the strength as a reason to raise rates.</p>
-
-<h3>How others covered it</h3>
-<div class="tbl"><table>
-<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
-<tbody>
-<tr><td>AP<small>Wire service</small></td><td>Retirements and the immigration crackdown reshaping the job market, so fewer new jobs are needed.</td></tr>
-<tr><td>CNN<small>Leans left</small></td><td>A wake-up call that hiring remains weak, amid cost-of-living worries.</td></tr>
-<tr><td>Axios<small>Center</small></td><td>The surprise loss, and Trump's comments about Warsh and rates.</td></tr>
-<tr><td>The Daily Wire<small>Leans right</small></td><td>Experts split on what it means, with some urging the Fed to stay the course.</td></tr>
-<tr><td>Daily Caller<small>Leans right</small></td><td>Government payrolls shrank while private employers added a few jobs.</td></tr>
-</tbody>
-</table></div>
-<p class="note">Lean labels are our own rough read, not a formal rating.</p>
-
-<h3>What happens next</h3>
-<p>The Fed announces its rate decision Wednesday, Dec. 9. The December jobs report comes out Jan. 8.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.ajc.com/news/2026/12/us-hiring-stalls-as-employers-cut-6000-jobs-in-november-and-wage-growth-was-weak/">AP, via The Atlanta Journal-Constitution, Dec. 4</a></li>
-<li><a href="https://localnews8.com/?p=1694446">CNN, Dec. 4</a></li>
-<li><a href="https://www.axios.com/2026/12/04/jobs-november-federal-reserve-trump">Axios, Dec. 4</a></li>
-<li><a href="https://www.dailywire.com/news/november-jobs-report-misses-expectations-experts-are-split-on-what-that-means">The Daily Wire, Dec. 4</a></li>
-<li><a href="https://dailycallernewsfoundation.org/2026/12/04/latest-jobs-report-just-dropped-and-it-isnt-great/">Daily Caller News Foundation, Dec. 4</a></li>
-<li><a href="https://cbsaustin.com/news/nation-world/hiring-recovery-stumbles-as-us-employers-unexpectedly-shed-jobs">The National News Desk, Dec. 4</a></li>
-<li><a href="https://finimize.com/content/your-daily-brief-for-december-5th-2026">Finimize, on forecasts</a></li>
-<li><a href="https://www.bls.gov/schedule/news_release/empsit.htm">Bureau of Labor Statistics release schedule</a></li>
-</ul>
-</article>
-
-<article class="view story" id="ar15-supreme-court">
-<p class="label sans">Courts</p>
-<h2>Supreme Court weighs whether states can ban AR-15s</h2>
-<p class="by sans">Plain Spoken News · Dec. 2, 2026</p>
-
-<p>The Supreme Court heard more than two hours of arguments Wednesday on whether bans on AR-15s and similar semiautomatic rifles violate the Second Amendment. The two cases challenge a Connecticut law passed after the 2012 Sandy Hook shooting and a ban in Cook County, Illinois, which includes Chicago. Lower courts upheld both.</p>
-<p>The ruling could reach well beyond those two places. About a dozen states have similar laws, including Virginia, which passed one this year, along with cities such as New York, Los Angeles and Washington.</p>
-
-<h3>How we got here</h3>
-<p>In 2008, the court ruled that the Second Amendment protects an individual right to own a gun, and that weapons "in common use" are protected. In 2022, it said gun laws have to fit the country's historical tradition of regulation. A federal assault weapons ban expired in 2004, and Democratic-led states have since passed their own.</p>
-
-<h3>The arguments</h3>
-<p>Elizabeth Prelogar, who was solicitor general under President Biden, defended the bans. She argued AR-15-style rifles are unusually dangerous because of their range, accuracy and the wounds they cause, and that the laws are narrowly aimed at a specific class of weapon.</p>
-<p>Peter Patterson, arguing for the challengers, said tens of millions of Americans own these rifles, and that such widespread ownership means legislatures can't ban them. The Trump administration sided with the challengers. Solicitor General D. John Sauer argued it's for the people, not state governments, to decide what's too dangerous.</p>
-
-<h3>What the justices signaled</h3>
-<p>Most reports read the court's conservatives as leaning toward striking the bans down, though not all were certain. Justice Brett Kavanaugh pointed out that handguns are used in far more gun murders than rifles. Justice Clarence Thomas pushed back on the historical examples offered to support the bans. The three liberal justices appeared ready to uphold them, and Justice Sonia Sotomayor asked why a legislature can't decide a weapon is too dangerous.</p>
-<p>Chief Justice John Roberts and Justice Amy Coney Barrett were seen as the likely deciding votes. Roberts questioned how a test based on how common a gun is would work. Barrett suggested states might still be able to regulate these rifles heavily even if they can't ban them outright.</p>
-
-<h3>How others covered it</h3>
-<div class="tbl"><table>
-<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
-<tbody>
-<tr><td>AP<small>Wire service</small></td><td>A court that seemed split on one of the most contentious questions in gun law.</td></tr>
-<tr><td>Reuters<small>Wire service</small></td><td>Conservative justices sounded skeptical of the bans.</td></tr>
-<tr><td>ABC News<small>Network</small></td><td>The conservative majority appears likely to strike them down.</td></tr>
-<tr><td>Fox News<small>Leans right</small></td><td>Tough moments for the lawyer defending the Cook County ban, including a question from Justice Samuel Alito about a common handgun.</td></tr>
-<tr><td>The Daily Signal<small>Leans right</small></td><td>Tense exchanges between the challengers' lawyer and Justice Sotomayor.</td></tr>
-<tr><td>States Newsroom<small>Leans left</small></td><td>Sandy Hook families and gun-safety advocates outside the court, and a divided bench.</td></tr>
-</tbody>
-</table></div>
-<p class="note">Lean labels are our own rough read, not a formal rating.</p>
-
-<h3>What happens next</h3>
-<p>A decision is expected by the end of the court's term, usually late June. Until then, the bans stay in effect.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.inquirer.com/politics/nation/supreme-court-split-assault-weapons-20261202.html">AP, via The Philadelphia Inquirer, Dec. 2</a></li>
-<li><a href="https://gvwire.com/?p=280576">Reuters, via GV Wire, Dec. 2</a></li>
-<li><a href="https://abcnews.com/Politics/supreme-court-appears-strike-bans-ar-15-assault/story?id=138606992">ABC News, Dec. 2</a></li>
-<li><a href="https://www.opb.org/article/2026/12/03/in-gun-case-supreme-court-justices-final-stance-is-unclear/">NPR, via OPB, Dec. 3</a></li>
-<li><a href="https://www.foxnews.com/live-news/supreme-court-ar-15-bans-arguments-second-amendment-case-12-02-26.amp">Fox News, Dec. 2</a></li>
-<li><a href="https://www.dailysignal.com/?p=266508">The Daily Signal, Dec. 2</a></li>
-<li><a href="https://www.newsfromthestates.com/node/440679">States Newsroom, Dec. 2</a></li>
-<li><a href="https://www.scotusblog.com/2026/09/court-announces-cases-it-will-hear-in-december-including-challenges-to-the-constitutionality-of-/">SCOTUSblog, on the case background</a></li>
-</ul>
-</article>
-
-<article class="view story" id="epstein-files-bill">
-<p class="label sans">Congress</p>
-<h2>Congress sends Trump a second Epstein files bill</h2>
-<p class="by sans">Plain Spoken News · Dec. 2, 2026</p>
-
-<p>Congress has passed a second bill aimed at forcing the Justice Department to release more files on Jeffrey Epstein, the late convicted sex offender. The House approved it 419-4 on Tuesday, with all four no votes from Republicans. The Senate passed it without objection on Wednesday. It now goes to President Trump.</p>
-<p>The first Epstein Files Transparency Act became law in November 2025 and required the department to release its Epstein records. The new bill is about enforcement. It would let Epstein's victims, state attorneys general and members of Congress sue in federal court if they believe records are being improperly withheld, redacted or delayed. Courts could order the records released.</p>
-
-<h3>Where it gets complicated</h3>
-<p>The bill's sponsor, Rep. Thomas Massie, R-Ky., says the department is still holding back about 3 million files and has heavily redacted many it did release. Seventeen Democratic attorneys general made a similar complaint in a letter to Congress.</p>
-<p>The Justice Department and the White House reject that. Attorney General Todd Blanche has said the department released everything the law required, and the White House says Trump has done more for Epstein's victims than any other president. House Speaker Mike Johnson called the bill a political move but didn't ask Republicans to oppose it.</p>
-<p>Massie used a discharge petition, which lets a majority of members force a vote over leadership's objections. It's the second time in about a year that lawmakers have used that route on the Epstein files.</p>
-
-<h3>How others covered it</h3>
-<p>Wire services stuck closely to the vote and the bill's terms. The Daily Beast (leans left) framed it as a test for Trump, noting he signed the first bill only after it was clear it would pass. BizPac Review (leans right) emphasized that the push was led by a Republican and noted Blanche's position that the department has complied.</p>
-
-<h3>What happens next</h3>
-<p>Trump told reporters Friday the bill hadn't reached him yet and didn't say whether he would sign it. Massie said it was formally sent to the White House that day. Trump has 10 days, not counting Sundays, to sign or veto it. If he does neither while Congress is in session, it becomes law without his signature. The House margin is far above the two-thirds needed to override a veto, and no senator objected to the bill.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.kbtx.com/2026/12/02/house-passes-bill-compel-release-more-epstein-records/">AP, via KBTX, Dec. 2</a></li>
-<li><a href="https://bdnews24.com/world/americas/w1xloan9p3">Reuters, via bdnews24, Dec. 2</a></li>
-<li><a href="https://www.opb.org/article/2026/12/02/epstein-files-transparency-act-ii-passes-in-congress/">NPR, via OPB, Dec. 2</a></li>
-<li><a href="https://clerk.house.gov/evs/2026/roll333">House roll call vote 333</a></li>
-<li><a href="https://abcnews.com/US/house-vote-2nd-epstein-files-transparency-bill-seeking/story?id=138559138">ABC News, Dec. 2</a></li>
-<li><a href="https://spectrumlocalnews.com/us/snplus/politics/2026/12/04/trump-epstein-files-transparency-act-ii">Spectrum News, on Trump's response, Dec. 4</a></li>
-<li><a href="https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/">NewsNation, Dec. 4</a></li>
-<li><a href="https://www.thedailybeast.com/trump-faces-epstein-test-after-senate-votes-to-release-files">The Daily Beast, Dec. 2</a></li>
-<li><a href="https://www.bizpacreview.com/2026/12/01/house-passes-another-epstein-files-bill-1669464/">BizPac Review, Dec. 1</a></li>
-</ul>
-</article>
-
-<article class="view story" id="eisenkot-government">
-<p class="label sans">World</p>
-<h2>Eisenkot says he has a government to replace Netanyahu. Now the Knesset votes.</h2>
-<p class="by sans">Plain Spoken News · Dec. 7, 2026</p>
-
-<p>Gadi Eisenkot, Israel's former military chief, told President Isaac Herzog on Sunday night that he has formed a government, about three hours before his deadline. If parliament approves it in a confidence vote expected this week, it would end Benjamin Netanyahu's time as prime minister. Netanyahu is Israel's longest-serving leader and has stayed on as caretaker since the Oct. 27 election.</p>
-<p>It's a minority government. Eisenkot has deals with four parties: his own Yashar, Yair Lapid's Yesh Atid, Avigdor Liberman's Yisrael Beytenu and Yair Golan's Democrats. Together they have about 46 firm votes in the 120-seat Knesset, short of a 61-seat majority. To get through the confidence vote, the government needs more lawmakers voting for it than against. That's where the two Arab-led parties come in. Between them they won a record 19 seats, and both have signaled they will back Eisenkot from outside the government rather than join it.</p>
-
-<h3>How we got here</h3>
-<p>Neither bloc won a majority in October. Netanyahu's right-wing and religious parties took 53 seats; Eisenkot's bloc took 48. Herzog gave Eisenkot the first chance to form a government after 67 lawmakers recommended him, counting the Arab parties, against 46 for Netanyahu. Last week six lawmakers from Naftali Bennett's party broke away to join Yashar, which pulled it even with Netanyahu's Likud as the largest party.</p>
-<p>Eisenkot tried to bring in the ultra-Orthodox United Torah Judaism party, which has seven seats, but they couldn't agree on military service for religious students. UTJ says it's still deciding. Liberman predicted it could join within days.</p>
-
-<h3>The case each side makes</h3>
-<p><b>Eisenkot and his partners.</b> They want to seat the new government now and widen it later. Eisenkot says he tried repeatedly to form a unity government with Likud and was turned down each time, leaving a minority government as the only option. His partners say this is the way to avoid sending Israelis back to the polls, which Herzog has also urged. They say they're standing up for military service that applies to everyone, an independent inquiry into the Oct. 7 attack, a crackdown on settler violence, and a calmer course with Iran; Eisenkot has said he sees no immediate need to resume strikes there. He opposes a Palestinian state and supports existing settlements, but has signaled slower settlement growth. He has also left the door open for Likud to join later. <i>The other side's main concern:</i> the government would depend on Arab-led parties that Likud says can't be trusted on security.</p>
-<p><b>Netanyahu, Likud and their allies.</b> They want lawmakers to vote the government down. Their argument is that right-wing and religious parties won more seats, so a government propped up by Arab-led parties goes against what most voters chose. They say Eisenkot broke campaign promises, including not relying on those parties. Likud calls the Arab parties supporters of terrorism and says it's protecting national security and the will of right-wing voters. Bezalel Smotrich, who leads the Religious Zionism party, said the government would rely on Israel's enemies. Likud is urging wavering lawmakers not to vote yes, abstain or resign. <i>The other side's main concern:</i> Eisenkot's camp says it was Likud that rejected a unity government, and that Arab citizens' votes count like anyone else's.</p>
-<p><b>The Arab-led parties.</b> Ra'am, led by Mansour Abbas, and the Joint List expect to support the government without taking cabinet seats. Joint List lawmaker Yousef Jabareen said they had blocked what he called a government of incitement, and pledged to work toward Jewish-Arab partnership and equality. <i>The other side's main concern:</i> Likud and its allies say these parties' positions on Hamas and Israel's security disqualify them from shaping a government.</p>
-
-<h3>Where it gets complicated</h3>
-<p>Likud's description of the Arab parties as terrorism supporters is an accusation, not an established finding, and it's disputed. Abbas recently called Hamas a terrorist organization, which Times of Israel reporting says may have cleared the way for Ra'am to back Eisenkot.</p>
-<p>The coalition isn't locked in either. Some Yashar lawmakers are reportedly having second thoughts, though none has resigned. Bennett, a former ally, has called a minority government a bad idea. Reuters described a minority government as inherently fragile. If this one fails, Israel could be headed to another election.</p>
-<p>Netanyahu still faces fraud, bribery and breach-of-trust charges in three cases and has asked to postpone his trials. He has called supporters to protest any government that includes the Arab parties.</p>
-
-<h3>How others covered it</h3>
-<p>Reuters and The Christian Science Monitor focused on the minority-government math and how fragile it is. Al Jazeera, based in Qatar, stressed the Arab parties' role as kingmakers and Eisenkot's support for the war in Gaza. Israeli and Jewish outlets that lean right, such as JNS and The Jerusalem Post's political coverage, led with Likud's attacks and its plan to bring the government down. Haaretz, which leans left, published Eisenkot's full statement.</p>
-
-<h3>What happens next</h3>
-<p>The Knesset has until this coming Sunday to vote, and a vote could come as early as Wednesday. If the government is approved, it's sworn in right away and Eisenkot becomes prime minister. Watch whether UTJ joins, whether any Yashar lawmakers break ranks, and how the Arab parties vote.</p>
-
-<h3>Sources</h3>
-<ul class="src">
-<li><a href="https://www.dailymaverick.co.za/article/2026-12-07-israels-eisenkot-announces-new-government-set-to-unseat-netanyahu/">Reuters, via Daily Maverick, Dec. 6</a></li>
-<li><a href="https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next">Al Jazeera, Dec. 7</a></li>
-<li><a href="https://www.timesofisrael.com/eisenkot-allies-welcome-his-announcement-as-netanyahu-allies-pan-partnership-with-terror-backers/">The Times of Israel, Dec. 7</a></li>
-<li><a href="https://www.csmonitor.com/World/Middle-East/2026/1206/eisenkot-israel-netanyahu-coalition-elections-arab-parties">The Christian Science Monitor, Dec. 6</a></li>
-<li><a href="https://www.jns.org/news/israel-news/likud-says-it-will-do-everything-to-bring-down-eisenkot-government-if-it-includes-arab-parties">JNS, Dec. 6</a></li>
-<li><a href="https://www.jpost.com/israel-news/article-917327">The Jerusalem Post, Dec. 6</a></li>
-<li><a href="https://www.haaretz.com/israel-news/israel-politics/2026-12-07/ty-article/read-eisenkots-full-statement-announcing-his-government-in-english/000001a2-4e69-dbb4-a5bf-fe7bdacf0000">Haaretz, Eisenkot's statement, Dec. 7</a></li>
-<li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008880972">SBS News, Dec. 7</a></li>
-<li><a href="https://www.outlookindia.com/international/eisenkot-claims-numbers-to-form-government-what-happens-next-in-israel">Outlook India, on vote timing, Dec. 7</a></li>
-<li><a href="https://english.ahram.org.eg/News/581966.aspx">Ahram Online, on Herzog's decision</a></li>
-<li><a href="https://indonesiabusinesspost.com/7782/geopolitics/former-army-chief-gadi-eisenkot-receives-mandate-to-form-israeli-government-challenging-netanyahu">Indonesia Business Post, on Eisenkot's pledges</a></li>
-</ul>
-</article>
-
-<section class="view arch" id="stories">
-<h2>All stories</h2>
-<p class="note">Newest first.</p>
-<ol>
-<li><a href="#eisenkot-government"><span class="label sans">World · Dec. 7</span><h3>Eisenkot says he has a government to replace Netanyahu. Now the Knesset votes.</h3><p>A confidence vote could come this week. It hinges on support from Arab-led parties.</p></a></li>
-<li><a href="#shutdown-deadline"><span class="label sans">Congress · Dec. 6</span><h3>Shutdown talks hinge on the Iran war as Friday deadline nears</h3><p>A deal trading Pentagon money for limits on offensive operations is taking shape.</p></a></li>
-<li><a href="#schumer-retiring"><span class="label sans">Congress · Dec. 6</span><h3>Schumer won't seek reelection in 2028</h3><p>His exit opens two races: his New York Senate seat and the top Democratic job.</p></a></li>
-<li><a href="#f16-friendly-fire"><span class="label sans">Military · Dec. 6</span><h3>U.S. jet near Hormuz was downed by another U.S. aircraft, military says</h3><p>The pilot is safe. The military calls it a preliminary finding.</p></a></li>
-<li><a href="#arkansas-tornado"><span class="label sans">Weather · Dec. 6</span><h3>Tornado tears through Siloam Springs, Ark., as storms sweep the South</h3><p>More than 200 buildings were damaged and dozens hurt. No one was killed.</p></a></li>
-<li><a href="#fort-hood-execution"><span class="label sans">Justice · Dec. 5</span><h3>Fort Hood gunman executed by firing squad, the military's first execution since 1961</h3><p>Nidal Hasan was put to death at the base where he killed 13 people in 2009.</p></a></li>
-<li><a href="#november-jobs"><span class="label sans">Economy · Dec. 4</span><h3>Employers cut 6,000 jobs in November, but unemployment dipped to 4%</h3><p>The jobless rate fell mostly because people stopped looking for work.</p></a></li>
-<li><a href="#hormuz-tankers"><span class="label sans">World · Dec. 4</span><h3>Iran says three tankers hit mines in the Strait of Hormuz</h3><p>The claim hasn't been confirmed, and the U.S. says it cleared the shipping lanes last month.</p></a></li>
-<li><a href="#huang-hearing"><span class="label sans">Business · Dec. 3</span><h3>Nvidia's CEO admits chips were smuggled to China</h3><p>Huang faced more than three hours of questions from both parties, and the president weighed in mid-hearing.</p></a></li>
-<li><a href="#ar15-supreme-court"><span class="label sans">Courts · Dec. 2</span><h3>Supreme Court weighs whether states can ban AR-15s</h3><p>A ruling could reach about a dozen states. Two justices look like the deciding votes.</p></a></li>
-<li><a href="#epstein-files-bill"><span class="label sans">Congress · Dec. 2</span><h3>Congress sends Trump a second Epstein files bill</h3><p>It would let victims and states sue to force more records out. Trump hasn't said if he'll sign.</p></a></li>
-</ol>
-</section>
-
-<style>
-.about{max-width:700px;padding-block:28px 12px}
-.about h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:18px}
-.about p{margin:0 0 18px}
-</style>
-<section class="view about" id="how-we-work">
-<h2>About Plain Spoken News</h2>
-<p>Most people get their news from one or two places, and each of those places has a slant. We think you should be able to see the whole picture without reading six websites.</p>
-<p>So that's what we do. For each story, we read coverage from wire services and from outlets that lean left and right. We lay out the facts they agree on, then show how each one framed it. Where something is still unclear or in dispute, we say so instead of picking a side.</p>
-<p>Everything is written in our own words, and every story lists its sources at the bottom so you can check our work.</p>
-<p>If we get something wrong, tell us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>. We'll fix it and note what changed.</p>
-</section>
-</main>
-
-<style>
-footer{border-top:3px double var(--ink);margin-top:36px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:20px;font-size:13px;color:var(--soft)}
-</style>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span><span>A newsletter is on the way. For now, follow us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>.</span></div></footer>
-
 <script>
 {
-const views=['latest','stories','eisenkot-government','shutdown-deadline','schumer-retiring','f16-friendly-fire','arkansas-tornado','fort-hood-execution','november-jobs','hormuz-tankers','huang-hearing','ar15-supreme-court','epstein-files-bill','how-we-work'];
-const show=()=>{
-  const h=location.hash.slice(1);
-  const v=views.includes(h)?h:'latest';
-  for(const id of views){document.getElementById(id).classList.toggle('on',id===v)}
-  for(const a of document.querySelectorAll('nav a[data-v]')){if(a.dataset.v===v){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}}
-  if(views.includes(h))window.scrollTo(0,0);
-};
-window.addEventListener('hashchange',show);
-show();
 const now=new Date();
 const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const left=Math.round((new Date(2026,11,11)-today)/86400000);
@@ -610,5 +60,21 @@ else if(left===0){cd.textContent='Today';note.textContent='Funding runs out at t
 else{cd.textContent='Passed';note.textContent='The Dec. 11 deadline has passed. Check back for the latest.'}
 }
 </script>
+
+<div class="morelist">
+<p class="label sans">More stories</p>
+<div class="grid3">
+<a href="/2026/12/eisenkot-government/"><span class="label sans">World · Dec. 7</span><h3>Eisenkot says he has a government to replace Netanyahu. Now the Knesset votes.</h3><p>A confidence vote could come this week. It hinges on support from Arab-led parties.</p></a>
+<a href="/2026/12/schumer-retiring/"><span class="label sans">Congress · Dec. 6</span><h3>Schumer won&#x27;t seek reelection in 2028, setting up two Democratic succession fights</h3><p>His exit opens two races: his New York Senate seat and the top Democratic job.</p></a>
+<a href="/2026/12/f16-friendly-fire/"><span class="label sans">Military · Dec. 6</span><h3>U.S. jet near Hormuz was downed by another U.S. aircraft, military says</h3><p>The pilot is safe. The military calls it a preliminary finding.</p></a>
+<a href="/2026/12/arkansas-tornado/"><span class="label sans">Weather · Dec. 6</span><h3>Tornado tears through Siloam Springs, Ark., as storms sweep the South</h3><p>More than 200 buildings were damaged and dozens hurt. No one was killed.</p></a>
+<a href="/2026/12/fort-hood-execution/"><span class="label sans">Justice · Dec. 5</span><h3>Fort Hood gunman executed by firing squad, the military&#x27;s first execution since 1961</h3><p>Nidal Hasan was put to death at the base where he killed 13 people in 2009.</p></a>
+<a href="/2026/12/november-jobs/"><span class="label sans">Economy · Dec. 4</span><h3>Employers cut 6,000 jobs in November, but unemployment dipped to 4%</h3><p>The jobless rate fell mostly because people stopped looking for work.</p></a>
+</div>
+<p><a class="more sans" href="/stories/">All stories</a></p>
+</div>
+</main>
+<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span><span>A newsletter is on the way. For now, follow us on <a href="https://facebook.com/PlainSpokenNews">Facebook</a>.</span></div></footer>
+<script>{const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}</script>
 </body>
 </html>

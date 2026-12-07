@@ -1,0 +1,36 @@
+<!--meta
+{"lead": "shutdown-deadline"}
+-->
+<div class="front">
+<div>
+<p class="label sans">Congress</p>
+<h2><a href="{{url:shutdown-deadline}}" style="text-decoration:none">Shutdown talks hinge on the Iran war as Friday deadline nears</a></h2>
+<p class="deck">Republicans want more money for the Pentagon. Democrats want limits on offensive operations. A deal trading one for the other could be written this weekend.</p>
+<div class="cols">
+<p>Congress has until the end of Friday, Dec. 11, to keep the government open, and the holdup isn't the usual fight over spending levels. It's the war with Iran.</p>
+<p>Senate Democrats, led by Tammy Duckworth of Illinois and Tim Kaine of Virginia, want any funding bill to cut off money for offensive operations against Iran. Republicans want billions more for the military, including money to replace munitions used up in the fighting.</p>
+<p>Senate Majority Leader John Thune said he hopes to have bill text by the end of the weekend, with a first vote early next week.</p>
+<p><a class="more" href="{{url:shutdown-deadline}}">Read the full story and how each outlet covered it</a></p>
+</div>
+</div>
+<aside class="side">
+<h3>The deadline</h3>
+<div class="big" id="cd">5 days</div>
+<p id="cdnote">Funding runs out at the end of Friday, Dec. 11.</p>
+<hr>
+<h3>About Plain Spoken</h3>
+<p>We read the same story in several outlets, left, right and in between, and tell you where they agree and where they don't. <a href="/about/">How we do it</a></p>
+</aside>
+</div>
+<script>
+{
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((new Date(2026,11,11)-today)/86400000);
+const cd=document.getElementById('cd'),note=document.getElementById('cdnote');
+if(left>1){cd.textContent=left+' days'}
+else if(left===1){cd.textContent='1 day'}
+else if(left===0){cd.textContent='Today';note.textContent='Funding runs out at the end of today.'}
+else{cd.textContent='Passed';note.textContent='The Dec. 11 deadline has passed. Check back for the latest.'}
+}
+</script>
