@@ -37,7 +37,7 @@ body{{margin:0}}
 .card.short{{height:auto;padding:80px 92px 72px}}
 .endrule{{margin-top:52px;border-top:2px solid #151515}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:2px solid #D9D6D0;font:700 26px Archivo,sans-serif;letter-spacing:3px;color:#5B5B5B}}
-h1{{margin:64px 0 0;font-family:Newsreader,serif;font-size:{hsize}px;font-weight:800;line-height:1.02;letter-spacing:-3px;color:#151515}}
+h1{{text-wrap:balance;margin:64px 0 0;font-family:Newsreader,serif;font-size:{hsize}px;font-weight:800;line-height:1.02;letter-spacing:-3px;color:#151515}}
 .bar{{margin-top:36px;width:120px;height:6px;background:#E3A82B}}
 .deck{{margin:36px 0 0;font:italic 400 44px/1.3 Newsreader,serif;color:#3A3A3A}}
 .facts{{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding:36px 0;border-top:2px solid #151515;border-bottom:2px solid #D9D6D0}}
