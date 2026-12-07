@@ -8,7 +8,7 @@ carousel.json fields:
   date      e.g. "Dec. 7, 2026"
   headline  short headline (aim for under ~60 characters)
   deck      one plain sentence of context (aim for under ~130 characters)
-  slides    2 to 5 entries of {"title": "What happened", "text": "..."}; each
+  slides    4 to 8 entries of {"title": "What happened", "text": "..."}; each
             text is 1 to 3 plain sentences (aim for under ~260 characters)
 
 Writes 01.png (cover: label, headline, amber bar, deck, "Swipe for the facts"),
@@ -78,7 +78,7 @@ def slides(c):
 def main():
     if len(sys.argv) != 3: sys.exit(__doc__)
     c = json.loads(pathlib.Path(sys.argv[1]).read_text())
-    if not 2 <= len(c.get("slides", [])) <= 5: sys.exit("carousel.json needs 2 to 5 slides")
+    if not 4 <= len(c.get("slides", [])) <= 8: sys.exit("carousel.json needs 4 to 8 slides")
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.png"): old.unlink()
     over, written = [], []
