@@ -39,10 +39,10 @@ nav a{text-decoration:none;padding:10px 12px}
 nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px}
 </style>
 <header class="wrap">
-<div class="top sans"><span>Sunday, December 6, 2026</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
+<div class="top sans"><span>Monday, December 7, 2026</span><span><a href="https://facebook.com/PlainSpokenNews">facebook.com/PlainSpokenNews</a></span></div>
 <div class="plate"><a href="#latest"><h1>Plain Spoken News</h1></a><p>Say what we mean. Mean what we say.</p></div>
 <div class="dbl"></div>
-<nav class="sans" aria-label="Main"><a href="#latest" data-v="latest">Front page</a><a href="#shutdown-deadline" data-v="shutdown-deadline">Shutdown talks</a><a href="#how-we-work" data-v="how-we-work">About us</a></nav>
+<nav class="sans" aria-label="Main"><a href="#latest" data-v="latest">Front page</a><a href="#stories" data-v="stories">All stories</a><a href="#how-we-work" data-v="how-we-work">About us</a></nav>
 </header>
 
 <style>
@@ -58,6 +58,16 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--a
 .side .big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
 .side p{font-size:16px;margin:0 0 12px}
 .side hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.morelist{border-top:3px double var(--ink);padding-top:18px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.grid3 a{text-decoration:none;display:block;padding-right:32px;border-right:1px solid var(--rule)}
+.grid3 a:last-child{border-right:0;padding-right:0}
+.grid3 h3{font-size:22px;margin:4px 0 8px}.grid3 a:hover h3{text-decoration:underline;text-decoration-color:var(--amber)}
+.grid3 p{font-size:16px;color:var(--soft);margin:0 0 12px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3 a{border-right:0;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}}
+.arch{max-width:760px;padding-block:28px 12px}.arch h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:12px}
+.arch ol{list-style:none;padding:0;margin:0}.arch li{border-bottom:1px solid var(--rule);padding:16px 0}
+.arch li a{text-decoration:none}.arch li h3{font-size:24px;margin:4px 0 6px}.arch li p{margin:0;color:var(--soft);font-size:16px}
 @media(max-width:760px){.front{grid-template-columns:minmax(0,1fr)}.front>div:first-child{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:20px}}
 </style>
 <main class="wrap">
@@ -65,7 +75,7 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--a
 <div class="front">
 <div>
 <p class="label sans">Congress</p>
-<h2><a href="#shutdown-deadline" style="text-decoration:none">Shutdown talks hinge on the Iran war, with five days left</a></h2>
+<h2><a href="#shutdown-deadline" style="text-decoration:none">Shutdown talks hinge on the Iran war as Friday deadline nears</a></h2>
 <p class="deck">Republicans want more money for the Pentagon. Democrats want limits on offensive operations. A deal trading one for the other could be written this weekend.</p>
 <div class="cols">
 <p>Congress has until the end of Friday, Dec. 11, to keep the government open, and the holdup isn't the usual fight over spending levels. It's the war with Iran.</p>
@@ -82,6 +92,15 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--a
 <h3>About Plain Spoken</h3>
 <p>We read the same story in several outlets, left, right and in between, and tell you where they agree and where they don't. <a href="#how-we-work">How we do it</a></p>
 </aside>
+</div>
+<div class="morelist">
+<p class="label sans">More stories</p>
+<div class="grid3">
+<a href="#schumer-retiring"><span class="label sans">Congress · Dec. 6</span><h3>Schumer won't run again in 2028</h3><p>The top Senate Democrat says it's time to hand off, days after keeping his leadership job.</p></a>
+<a href="#hormuz-tankers"><span class="label sans">World · Dec. 4</span><h3>Iran says three tankers hit mines in the Strait of Hormuz</h3><p>The claim hasn't been confirmed, and the U.S. says it cleared the shipping lanes last month.</p></a>
+<a href="#huang-hearing"><span class="label sans">Business · Dec. 3</span><h3>Nvidia's CEO admits chips were smuggled to China</h3><p>Huang faced more than three hours of questions from both parties, and the president weighed in mid-hearing.</p></a>
+</div>
+<p><a class="more sans" href="#stories">All stories</a></p>
 </div>
 </section>
 
@@ -103,7 +122,7 @@ td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',s
 </style>
 <article class="view story" id="shutdown-deadline">
 <p class="label sans">Congress</p>
-<h2>Shutdown talks hinge on the Iran war, with five days left</h2>
+<h2>Shutdown talks hinge on the Iran war as Friday deadline nears</h2>
 <p class="by sans">Plain Spoken News · Updated Dec. 6, 2026, 11 p.m. Central</p>
 
 <p>Congress has until the end of Friday, Dec. 11, to pass a funding bill, or much of the federal government shuts down. Both parties say they don't want that. What's holding things up is the war with Iran.</p>
@@ -146,6 +165,127 @@ td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',s
 </ul>
 </article>
 
+<article class="view story" id="schumer-retiring">
+<p class="label sans">Congress</p>
+<h2>Schumer won't run again in 2028</h2>
+<p class="by sans">Plain Spoken News · Dec. 6, 2026</p>
+
+<p>Sen. Chuck Schumer of New York, the top Democrat in the Senate, said Sunday he won't seek a sixth term in 2028. He made the announcement at the World Trade Center in Manhattan with his family beside him, five days after Senate Democrats reelected him as their leader.</p>
+<p>Schumer, 76, will serve out his term, which ends in January 2029. He becomes majority leader in January after Democrats' midterm gains. He said he was announcing now so that questions about his future wouldn't distract from the party's next two years. He hasn't endorsed a successor for either his seat or the leader's job.</p>
+<p>He has held office for about 50 years: the New York Assembly starting in 1974, the U.S. House in 1981 and the Senate since 1999. This year's leadership vote was the first time anyone challenged him for the job, and some Democrats had been calling for a younger generation to take over.</p>
+<p>His decision sets up an open New York Senate race in 2028 and a future contest to lead Senate Democrats. Several outlets, including The Washington Times, mentioned Rep. Alexandria Ocasio-Cortez as a possible Senate candidate. She hasn't said she's running.</p>
+
+<h3>How others covered it</h3>
+<p>Coverage was mostly straight news. Bloomberg highlighted his promise to keep fighting President Trump in his final two years. The Washington Times (leans right) focused on the open seat and Ocasio-Cortez. HuffPost (leans left) framed it as a chance for generational change. NPR noted that The New York Times broke the story.</p>
+
+<h3>Sources</h3>
+<ul class="src">
+<li><a href="https://www.npr.org/2026/12/06/g-s1-157724/senate-democratic-leader-chuck-schumer-says-he-will-not-seek-reelection-in-2028">NPR, Dec. 6</a></li>
+<li><a href="https://www.washingtonpost.com/politics/2026/12/06/schumer-says-he-will-not-seek-re-election-2028/">The Washington Post, Dec. 6</a></li>
+<li><a href="https://washingtontimes.com/news/2026/dec/6/schumer-not-run-reelection-2028-creating-open-race-new-york-senate">The Washington Times, Dec. 6</a></li>
+<li><a href="https://huffpost.com/entry/chuck-schumer-retirement-2028_n_6b1582e8e4b0113c43ab7de1">HuffPost, Dec. 6</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2026-12-06/senator-chuck-schumer-won-t-seek-re-election-in-2028-nyt-says">Bloomberg, Dec. 6</a></li>
+<li><a href="https://thehill.com/homenews/administration/6261777-live-updates-schumer-wont-seek-2028-reelection-government-funding-deadline-looms/">The Hill, Dec. 6</a></li>
+<li><a href="https://www.yahoo.com/news/politics/article/chuck-schumer-is-retiring-after-2028-heres-what-to-know-155310411.html">Yahoo News, Dec. 6</a></li>
+</ul>
+</article>
+
+<article class="view story" id="hormuz-tankers">
+<p class="label sans">World</p>
+<h2>Iran says three tankers hit mines in the Strait of Hormuz</h2>
+<p class="by sans">Plain Spoken News · Dec. 4, 2026</p>
+
+<p>Iran's Revolutionary Guard navy said Friday on state TV that three oil tankers struck mines in the Strait of Hormuz starting Thursday night, causing explosions and fires. It said two more tankers turned back toward the Persian Gulf. It didn't name the ships or say anything about their crews, and no one outside Iran has confirmed the incidents.</p>
+<p>Treat it as a claim for now. The U.S. military said in late November that it had cleared Iranian mines from all international shipping lanes in the strait, and it has disputed at least one earlier Iranian mine claim, saying that ship was hit by a missile and drone instead. Iran says the ships hit were using routes it hasn't approved.</p>
+<p>Oil markets shrugged it off. Brent crude actually moved lower after the reports, and tankers escorted by the U.S. military are still carrying oil out of the region.</p>
+<p>Reuters, AP and IranWire all reported the claim the same way: as unverified. AP noted Iran was hosting a summit of its Eurasian neighbors the same day.</p>
+
+<h3>Sources</h3>
+<ul class="src">
+<li><a href="https://spectrumlocalnews.com/us/snplus/international/2026/12/04/tankers-struck-mines-strait-of-hormuz">AP, via Spectrum News, Dec. 4</a></li>
+<li><a href="https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/">Reuters, via gCaptain, Dec. 4</a></li>
+<li><a href="https://iranwire.com/en/news/161153-irgc-says-three-tankers-hit-mines-in-hormuz-as-two-more-turn-back/">IranWire, Dec. 4</a></li>
+<li><a href="https://engine.online/news/middle-east-war-oil-unbothered-by-attacks-on-commercial-vessels-8509">Engine, on oil prices, Dec. 4</a></li>
+<li><a href="https://oilprice.com/Energy/Energy-General/Oil-Markets-Shrug-Off-Renewed-Military-Escalation-in-the-Strait-of-Hormuz.amp.html">OilPrice.com, on the U.S. mine-clearing claim</a></li>
+<li><a href="https://gulfnews.com/world/mena/us-disputes-iran-mine-claim-says-el-gaia-crude-oil-tanker-was-hit-by-iranian-missile-and-drone-instead-1.500674671">Gulf News, on the U.S. disputing an earlier claim</a></li>
+</ul>
+</article>
+
+<article class="view story" id="huang-hearing">
+<p class="label sans">Business</p>
+<h2>Nvidia's CEO admits chips were smuggled to China</h2>
+<p class="by sans">Plain Spoken News · Dec. 3, 2026</p>
+
+<p>Nvidia CEO Jensen Huang told the Senate Banking Committee on Thursday that computers containing Nvidia's advanced AI chips have been smuggled into China. He had long denied it, and this was the first time he said so in public. He also said Nvidia has followed the law and has never sold restricted chips to a customer it believed was passing them to China.</p>
+<p>The hearing ran more than three hours, and Huang was the only witness. It was his first public testimony since he returned as CEO, and it came after a closed-door session earlier in the week that left lawmakers frustrated. Senators from both parties were sharply critical of him.</p>
+
+<h3>How we got here</h3>
+<p>The questions center on Megaspeed, a Singapore company that bought billions of dollars' worth of Nvidia products and is under investigation for smuggling chips to China. A former top Megaspeed executive, Alice Huang (no relation), had a relationship with Jensen Huang. U.S. officials say she had contact with Chinese intelligence.</p>
+<p>The Commerce Department asked Nvidia for its Megaspeed sales records in May 2025, and Nvidia put Megaspeed on its no-sell list the next month. Last month, Huang stepped down as CEO for about 11 days amid reports about the relationship, then returned after President Trump backed him. Nvidia's stock jumped about 30% the day he came back, but it has fallen more than a quarter over the past month.</p>
+
+<h3>What Huang said</h3>
+<p>He said Nvidia's supply chain is so complex that tracing where every chip ends up is difficult, if not impossible, and that smuggling happens further down the line, not from Nvidia's own shipments. He said he still doesn't believe Megaspeed itself diverted chips. Nvidia visited Megaspeed's data centers in Malaysia and found nothing, he said, though he admitted the company hasn't yet looked into all of Megaspeed's affiliates and is learning about them in real time.</p>
+<p>On Singapore, he said about 22% of Nvidia's chips are billed there, but much of that hardware actually ends up in the United States. Nvidia stopped breaking out Singapore figures last year, shortly after it blacklisted Megaspeed. Huang denied that was a cover-up.</p>
+<p>He said he did not disclose the relationship with Alice Huang to Nvidia's board or the government, on his lawyers' advice, and that he never received a warning briefing about her from U.S. intelligence. He said he doesn't believe she was a spy and called her claims of easy access to Nvidia chips boasting. He also admitted a separate affair with a senior Nvidia employee, which he called a code of conduct violation and the reason he resigned.</p>
+<p>In closing, he said he hadn't seen clearly how central Nvidia had become to geopolitics, that he made serious mistakes, and that he was sorry. He said Nvidia's chief security officer now reports directly to him.</p>
+
+<h3>What senators pressed on</h3>
+<ul class="src" style="font-size:17px">
+<li><b>Whether he was trying.</b> Sen. Dave McCormick, R-Pa., asked who Nvidia's Singapore customers were. When Huang said tracking customers' customers is hard, McCormick asked whether Nvidia had even tried.</li>
+<li><b>Honesty.</b> Sen. Elizabeth Warren, D-Mass., the committee's top Democrat, accused Huang of lying about what he knew. Sen. Pete Ricketts, R-Neb., said he didn't believe him and floated subpoenaing Nvidia's board. Chair Tim Scott, R-S.C., said he'd take that seriously.</li>
+<li><b>Judgment.</b> Sen. Katie Britt, R-Ala., said his explanation that he'd been naive didn't add up. Sen. John Kennedy, R-La., questioned why Huang got his job back while the employee in the affair was reportedly on leave.</li>
+<li><b>China.</b> Sen. Jim Banks, R-Ind., had Huang list his meetings with Chinese leaders and said Nvidia spent $5 million lobbying against his chip bill. Huang argued Nvidia should still be allowed to sell older chips there, saying cutting China off entirely would hand it much of the world market.</li>
+<li><b>Ties to the administration.</b> Democrats asked about Nvidia's $1 million inauguration donation and a $25 million donation for the White House ballroom. Huang said Trump has not profited from Nvidia's business and that neither Trump nor Commerce Secretary Howard Lutnick ever discussed Trump's Nvidia stake with him. Sen. Raphael Warnock, D-Ga., said the reinstatement showed one set of rules for billionaires.</li>
+<li><b>Reporting the relationship.</b> Sen. Catherine Cortez Masto, D-Nev., pushed back on his lawyers' advice not to report it. Sen. Lisa Blunt Rochester, D-Del., asked for access to the devices Alice Huang had used. Huang said he'd cooperate.</li>
+</ul>
+
+<h3>Where it gets complicated</h3>
+<p>The two parties were united in their anger but aimed it in different places. Republicans mostly focused on national security and Huang's judgment. Democrats also went after the Trump administration, including how the Commerce Department handled Nvidia's export approvals. Lutnick's department approves those sales, and his family has investments in Nvidia.</p>
+<p>The president weighed in during the hearing. In a Truth Social post he called Huang the Babe Ruth of the chip industry, criticized Warren and Sen. Richard Blumenthal, and said that if the investigation finds nothing important, Huang should be allowed to move on. A federal investigation is still open.</p>
+
+<h3>How others covered it</h3>
+<div class="tbl"><table>
+<thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
+<tbody>
+<tr><td>AP<small>Wire service</small></td><td>A bipartisan grilling, and the vote to subpoena Lutnick if he skips a Dec. 17 hearing.</td></tr>
+<tr><td>NPR<small>Public radio</small></td><td>Huang's first public admission of smuggling after long denying it.</td></tr>
+<tr><td>Fox News<small>Leans right</small></td><td>A Republican lawmaker's charge of "willful blindness" on national security.</td></tr>
+<tr><td>The Daily Signal<small>Leans right</small></td><td>Rare bipartisan agreement, and a request for Huang to appear at a classified House hearing.</td></tr>
+<tr><td>Axios<small>Center</small></td><td>Warren's sharpest exchanges, and a tougher tone from Republican Chair Tim Scott.</td></tr>
+<tr><td>TIME<small>News magazine</small></td><td>Senators' doubts about Huang's claims that he didn't know.</td></tr>
+</tbody>
+</table></div>
+<p class="note">Lean labels are our own rough read, not a formal rating.</p>
+
+<h3>What happens next</h3>
+<p>The committee voted to subpoena Lutnick if he doesn't show for a public hearing on Dec. 17. The House Intelligence Committee has asked Huang to testify in a classified session, but no date is set. Nvidia says it's working with federal investigators.</p>
+
+<h3>Sources</h3>
+<ul class="src">
+<li><a href="https://www.boston25news.com/news/latest-jensen-huang/LOVW6NFZL467DHDMBCVKNQV4LY/">AP live updates, via Boston 25, Dec. 3</a></li>
+<li><a href="https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony">NPR, Dec. 3</a></li>
+<li><a href="https://axios.com/2026/12/03/jensen-huang-hearing">Axios, Dec. 3</a></li>
+<li><a href="https://time.com/article/2026/12/03/jensen-huang-hearing-highlights-takeaways/">TIME, Dec. 3</a></li>
+<li><a href="https://www.foxnews.com/live-news/nvidia-jensen-huang-ai-trump-december-2">Fox News, Dec. 2–3</a></li>
+<li><a href="https://www.dailysignal.com/?p=266949">The Daily Signal</a></li>
+<li><a href="https://www.spokesman.com/stories/2026/dec/03/lawmakers-incensed-with-huangs-testimony-at-senate/">The Spokesman-Review, Dec. 3</a></li>
+<li><a href="https://thebusinessjournal.com/nvidia-senate-hearing-security-concerns/">The Business Journal, on the 2025 Commerce request</a></li>
+<li><a href="https://analyticsindiamag.com/ai-trends/the-jensen-huang-tragicomedy-ft-the-us-senate">Analytics India Magazine, on the Malaysia site visits</a></li>
+<li><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/">Full transcript, Tech Policy Press</a></li>
+</ul>
+</article>
+
+<section class="view arch" id="stories">
+<h2>All stories</h2>
+<p class="note">Newest first.</p>
+<ol>
+<li><a href="#shutdown-deadline"><span class="label sans">Congress · Dec. 6</span><h3>Shutdown talks hinge on the Iran war as Friday deadline nears</h3><p>A deal trading Pentagon money for limits on offensive operations is taking shape.</p></a></li>
+<li><a href="#schumer-retiring"><span class="label sans">Congress · Dec. 6</span><h3>Schumer won't run again in 2028</h3><p>The top Senate Democrat says it's time to hand off, days after keeping his leadership job.</p></a></li>
+<li><a href="#hormuz-tankers"><span class="label sans">World · Dec. 4</span><h3>Iran says three tankers hit mines in the Strait of Hormuz</h3><p>The claim hasn't been confirmed, and the U.S. says it cleared the shipping lanes last month.</p></a></li>
+<li><a href="#huang-hearing"><span class="label sans">Business · Dec. 3</span><h3>Nvidia's CEO admits chips were smuggled to China</h3><p>Huang faced more than three hours of questions from both parties, and the president weighed in mid-hearing.</p></a></li>
+</ol>
+</section>
+
 <style>
 .about{max-width:700px;padding-block:28px 12px}
 .about h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:18px}
@@ -168,7 +308,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <script>
 {
-const views=['latest','shutdown-deadline','how-we-work'];
+const views=['latest','stories','shutdown-deadline','schumer-retiring','hormuz-tankers','huang-hearing','how-we-work'];
 const show=()=>{
   const h=location.hash.slice(1);
   const v=views.includes(h)?h:'latest';
