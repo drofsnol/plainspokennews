@@ -22,7 +22,9 @@
   // phones: slim nameplate bar once the big one scrolls away
   const plate = document.querySelector('.plate'), mini = document.querySelector('.mini');
   if (plate && mini && 'IntersectionObserver' in window)
-    new IntersectionObserver(([e]) => mini.classList.toggle('on', !e.isIntersecting)).observe(plate);
+    new IntersectionObserver(([e]) => { const on = !e.isIntersecting; mini.classList.toggle('on', on); mini.inert = !on; }).observe(plate);
+  const ms = document.querySelector('.mini-search');
+  if (ms) ms.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('q')?.focus(), 300); });
 
   const q = document.getElementById('q'), list = document.getElementById('results');
   if (!q || !list) return;
