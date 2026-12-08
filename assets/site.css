@@ -146,3 +146,14 @@ footer .wrap{align-items:flex-start}
   .grid3 p{display:none}
   .arch li{padding:12px 0}.arch li h3{font-size:20px}.arch li p{font-size:15px}
 }
+
+
+/* library: topic links, month headings */
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.topics a{text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--rule);padding:5px 10px}
+.topics a span{font-weight:500;color:var(--soft);margin-left:2px}
+.topics a:hover{border-color:var(--ink)}
+.topics a[aria-current=page]{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--amber)}
+.arch .month{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding:24px 0 6px}
+.arch .label a,.story .label a{text-decoration:none}.story .label a:hover{text-decoration:underline;text-decoration-color:var(--amber)}
+@media(max-width:600px){.topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 4px;scrollbar-width:none}.topics a{white-space:nowrap}}
