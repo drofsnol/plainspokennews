@@ -13,6 +13,11 @@ Content:
         -->
         then the article body HTML (paragraphs, <h3> sections, tables, Sources list).
         Link to another article with {{url:<id>}}.
+        Optional "background": ["<explainer id>", ...] adds a box linking those explainers.
+  content/explainers/<id>.html  one file per background explainer (the section named by SECTION below). Meta block:
+        {"id": "...", "title": "How a government shutdown works", "subject": "Congress",
+         "dek": "One-sentence summary.", "reviewed": "2026-12-08"}
+        then the body, like an article. Link to an explainer with {{explainer:<id>}}.
   content/front.html   the front-page lead block. Its meta block names the lead: {"lead": "<id>"}.
                        Use {{url:<id>}} for links to articles.
   content/about.html   the About page body.
@@ -22,6 +27,8 @@ Output (all generated, do not edit by hand):
   stories/index.html             every article, newest first, grouped by month, with topic links
   topics/<topic>/index.html      one page per category
   about/index.html
+  <SECTION_SLUG>/index.html      every explainer, grouped by subject
+  <SECTION_SLUG>/<id>/index.html one page per explainer, listing the stories that use it
   <yyyy>/<mm>/<id>/index.html    one page per article, with share-preview tags
   sitemap.xml, robots.txt, feed.xml, assets/search.json (for the search bar)
 Old links like /#<id> are forwarded to the article page by a script on the front page.
@@ -36,6 +43,8 @@ NAME = "Plain Spoken News"
 TAG = "Say what we mean. Mean what we say."
 ABOUT_LINE = "News from every side, plainly spoken."
 TZ = ZoneInfo("America/Chicago")
+SECTION = "Plainly put"          # name of the explainers section (nav, page titles, labels)
+SECTION_SLUG = "plainly-put"     # its address: /plainly-put/
 MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
 def fail(msg):
@@ -75,6 +84,40 @@ def load_articles():
     arts.sort(key=lambda a: (a["d"], a.get("time", "00:00"), a["mtime"]), reverse=True)
     return arts
 
+def long_date(d): return f"{MONTHS[d.month-1]} {d.day}, {d.year}"
+
+def load_explainers():
+    exps = []
+    folder = ROOT / "content/explainers"
+    for p in sorted(folder.glob("*.html")) if folder.exists() else []:
+        meta, body = read_meta(p)
+        for k in ("id", "title", "subject", "dek", "reviewed"):
+            if not meta.get(k): fail(f"explainers/{p.name}: meta is missing '{k}'")
+        if meta["id"] != p.stem: fail(f"explainers/{p.name}: meta id '{meta['id']}' must match the file name")
+        try: meta["d"] = dt.date.fromisoformat(meta["reviewed"])
+        except ValueError: fail(f"explainers/{p.name}: reviewed must look like 2026-12-08")
+        meta["path"] = f"/{SECTION_SLUG}/{meta['id']}/"
+        meta["body"] = body
+        exps.append(meta)
+    exps.sort(key=lambda e: (e["subject"], e["title"]))
+    return exps
+
+def fill_explainers(text, ex_by_id, where):
+    def rep(m):
+        i = m.group(1)
+        if i not in ex_by_id: fail(f"{where}: {{{{explainer:{i}}}}} points to an explainer that doesn't exist")
+        return ex_by_id[i]["path"]
+    return re.sub(r"\{\{explainer:([a-z0-9-]+)\}\}", rep, text)
+
+def background_box(ids, ex_by_id, where):
+    if not ids: return ""
+    items = []
+    for i in ids:
+        if i not in ex_by_id: fail(f"{where}: background '{i}' is not an explainer id")
+        e = ex_by_id[i]
+        items.append(f'<li><a href="{e["path"]}">{esc(e["title"])}</a><span>{esc(e["dek"])}</span></li>')
+    return f'<aside class="bg" aria-label="{SECTION}"><p class="label sans">{SECTION}</p><ul>{"".join(items)}</ul></aside>\n'
+
 def fill_urls(text, by_id, where):
     def rep(m):
         i = m.group(1)
@@ -90,7 +133,7 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
     dateline = today.strftime("%A, ") + f"{today.strftime('%B')} {today.day}, {today.year}"
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a>'
-        for key, href, label in (("front", "/", "Front page"), ("stories", "/stories/", "All stories"), ("about", "/about/", "About us")))
+        for key, href, label in (("front", "/", "Front page"), ("stories", "/stories/", "All stories"), ("explainers", f"/{SECTION_SLUG}/", SECTION), ("about", "/about/", "About us")))
     full_title = title if title == NAME else f"{title} | {NAME}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -174,13 +217,17 @@ def main():
     if not arts: fail("no articles in content/articles")
     by_id = {a["id"]: a for a in arts}
     if len(by_id) != len(arts): fail("two articles share an id")
+    exps = load_explainers()
+    ex_by_id = {e["id"]: e for e in exps}
+    if len(ex_by_id) != len(exps): fail("two explainers share an id")
 
     # article pages
     for a in arts:
         same = [o for o in arts if o["id"] != a["id"] and o["category"] == a["category"]]
         others = (same + [o for o in arts if o["id"] != a["id"] and o not in same])[:3]
         more_label = f"More on {esc(a['category'])}" if same else "More stories"
-        body = fill_urls(a["body"], by_id, a["id"])
+        body = fill_explainers(fill_urls(a["body"], by_id, a["id"]), ex_by_id, a["id"])
+        bg = background_box(a.get("background", []), ex_by_id, a["id"])
         more = "".join(card_link(o) for o in others)
         img = "/" + a["card"] if a.get("card") else "/assets/share.png"
         ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["headline"],
@@ -190,7 +237,7 @@ def main():
 <p class="label sans"><a href="/topics/{slug(a["category"])}/">{esc(a["category"])}</a></p>
 <h1 class="h2">{esc(a["headline"])}</h1>
 <p class="by sans">{esc(a["byline"])}</p>
-{body}
+{bg}{body}
 </article>
 <section class="morelist after">
 <p class="label sans">{more_label}</p>
@@ -200,6 +247,34 @@ def main():
         write(a["path"].strip("/") + "/index.html",
               page(a["headline"], html_body, desc=a["dek"], url=a["path"], image=img, og_type="article",
                    extra_head=f'<meta property="article:published_time" content="{a["date"]}">\n<script type="application/ld+json">{ld}</script>\n'))
+
+    # explainers
+    for e in exps:
+        body = fill_explainers(fill_urls(e["body"], by_id, e["id"]), ex_by_id, e["id"])
+        used = [a for a in arts if e["id"] in a.get("background", [])]
+        uses = (f'<section class="uses"><p class="label sans">Stories that use this</p><ul>' +
+                "".join(f'<li><a href="{a["path"]}">{esc(a["headline"])}</a> <span class="sans">{short_date(a["d"])}</span></li>' for a in used) +
+                "</ul></section>") if used else ""
+        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": e["title"], "dateModified": e["reviewed"],
+                         "description": e["dek"], "publisher": {"@type": "Organization", "name": NAME}}, ensure_ascii=False)
+        write(e["path"].strip("/") + "/index.html", page(e["title"], f"""<article class="story explainer">
+<p class="label sans"><a href="/{SECTION_SLUG}/">{SECTION}</a> · {esc(e["subject"])}</p>
+<h1 class="h2">{esc(e["title"])}</h1>
+<p class="deck">{esc(e["dek"])}</p>
+<p class="by sans">Plain Spoken News · Last reviewed {long_date(e["d"])}</p>
+{body}
+{uses}
+</article>""", active="explainers", desc=e["dek"], url=e["path"], og_type="article",
+            extra_head=f'<script type="application/ld+json">{ld}</script>\n'))
+    groups = {}
+    for e in exps: groups.setdefault(e["subject"], []).append(e)
+    sections = "\n".join(f'<h2 class="label sans">{esc(sub)}</h2>\n<ol>\n' +
+        "\n".join(f'<li><a href="{e["path"]}"><h3>{esc(e["title"])}</h3><p>{esc(e["dek"])}</p></a></li>' for e in es) + "\n</ol>"
+        for sub, es in sorted(groups.items()))
+    if exps:
+        write(f"{SECTION_SLUG}/index.html", page(SECTION, f'<section class="arch exps">\n<h1 class="h2">{SECTION}</h1>\n'
+            f'<p class="note">The background behind stories that keep coming up: how things work, in plain words. We review each one when the news touches it.</p>\n{sections}\n</section>',
+            active="explainers", url=f"/{SECTION_SLUG}/", desc="Plain-spoken background on how government, courts and the economy work."))
 
     # front page
     fmeta, front = read_meta(ROOT / "content/front.html")
@@ -240,12 +315,15 @@ def main():
                                    desc="How Plain Spoken News reports: several outlets, left, right and in between, in plain words."))
 
     # search index: headline, summary, category, date and plain body text of every article
-    def plain(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"\{\{url:[a-z0-9-]+\}\}", "", t)))).strip()
+    def plain(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"\{\{(url|explainer):[a-z0-9-]+\}\}", "", t)))).strip()
     write("assets/search.json", json.dumps([{"u": a["path"], "h": a["headline"], "d": a["dek"], "c": a["category"],
-        "t": f"{short_date(a['d'])}, {a['d'].year}", "b": plain(a["body"])} for a in arts], ensure_ascii=False))
+        "t": f"{short_date(a['d'])}, {a['d'].year}", "b": plain(a["body"])} for a in arts] +
+        [{"u": e["path"], "h": e["title"], "d": e["dek"], "c": SECTION, "t": f"Reviewed {short_date(e['d'])}", "b": plain(e["body"])} for e in exps],
+        ensure_ascii=False))
 
     # sitemap, robots, feed
-    urls = ["/", "/stories/", "/about/"] + [f"/topics/{slug(t)}/" for t, _ in topics] + [a["path"] for a in arts]
+    urls = (["/", "/stories/"] + ([f"/{SECTION_SLUG}/"] if exps else []) + ["/about/"] + [f"/topics/{slug(t)}/" for t, _ in topics]
+            + [a["path"] for a in arts] + [e["path"] for e in exps])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -255,7 +333,7 @@ def main():
         for a in arts[:30])
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link>'
           f"<description>{ABOUT_LINE}</description>\n{items}</channel></rss>\n")
-    print(f"Built {len(arts)} articles. Lead: {lead}. Newest: {arts[0]['id']}")
+    print(f"Built {len(arts)} articles, {len(exps)} explainers. Lead: {lead}. Newest: {arts[0]['id']}")
 
 if __name__ == "__main__":
     main()

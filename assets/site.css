@@ -157,3 +157,16 @@ footer .wrap{align-items:flex-start}
 .arch .month{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding:24px 0 6px}
 .arch .label a,.story .label a{text-decoration:none}.story .label a:hover{text-decoration:underline;text-decoration-color:var(--amber)}
 @media(max-width:600px){.topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 4px;scrollbar-width:none}.topics a{white-space:nowrap}}
+/* background explainers */
+.bg{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);border-left:3px solid var(--amber);padding:12px 16px;margin:0 0 26px;background:light-dark(#FAF8F3,#1A1D20)}
+.bg .label{margin:0 0 6px}
+.bg ul{list-style:none;margin:0;padding:0}.bg li{margin:0 0 8px;font-size:16px;line-height:1.45}.bg li:last-child{margin:0}
+.bg a{font-weight:700}.bg span{display:block;color:var(--soft);font-size:15px}
+.label a{text-decoration:none}.label a:hover{text-decoration:underline;text-decoration-color:var(--amber)}
+.explainer .deck{margin:12px 0 0}
+.exps h2.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 0 6px;margin:30px 0 0}
+.uses{border-top:3px double var(--ink);margin-top:34px;padding-top:14px}
+.uses ul{list-style:none;padding:0;margin:0}.uses li{border-bottom:1px solid var(--rule);padding:10px 0;font-size:17px;line-height:1.4}
+.uses li a{font-weight:700;text-decoration:none}.uses li a:hover{text-decoration:underline;text-decoration-color:var(--amber)}
+.uses li span{font-size:13px;color:var(--soft);margin-left:6px}
+@media(max-width:600px){.bg{padding:10px 12px}.bg span{display:none}.explainer .deck{font-size:18px}}
