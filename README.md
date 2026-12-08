@@ -13,6 +13,7 @@ Static site served by GitHub Pages from `main`. **Don't edit the generated pages
    ```
    then the body: `<p>` paragraphs, `<h3>` section heads, tables in `<div class="tbl"><table>…</table></div>` followed by `<p class="note">…</p>`, and a `<h3>Sources</h3>` + `<ul class="src">` list. Copy an existing article's patterns. Link to another story with `{{url:<id>}}`.
    To update a story, edit its file, keep the same id and date, and change the byline to "Plain Spoken News · Updated <date>".
+   **Plainly put check (every new story):** decide whether readers need background to follow it (how a process works, what a program is, why a place matters). If an explainer in `content/explainers/` fits, add `"background": ["<explainer id>"]` to the story's meta. If none fits but the topic will keep coming up, write a new explainer first (see below), then link it. If the story needs no background, leave the field out.
 2. Card image (optional, needed for Facebook posts): `python3 tools/make_card.py card.json cards/<id>.png` where card.json is `{"label","date","headline","deck"}`.
    Reel (daily vertical video for Facebook): `python3 tools/make_reel.py reel.json reels/<id>.mp4` where reel.json is `{"label","date","headline","facts":[3 short sentences]}`. Writes the MP4 (1080x1920, about 24 s, silent audio track) and a cover `reels/<id>.jpg`. It exits with a warning if text overflows; shorten and rerun. Once pushed, the video is at `https://plainspokennews.com/reels/<id>.mp4`. Reel files older than 14 days can be deleted.
    Instagram carousel (the Instagram version of each Facebook story post): `python3 tools/make_carousel.py carousel.json carousels/<id>/` where carousel.json is `{"label","date","headline","deck","slides":[{"title","text"}, …4 to 8]}`. Writes 01.png, 02.png, … (1080x1350): a cover, one slide per entry, and a "link in bio" slide. Exits with a warning if text overflows. Once pushed, slides are at `https://plainspokennews.com/carousels/<id>/01.png` and so on. Carousel folders older than 14 days can be deleted.
@@ -21,3 +22,14 @@ Static site served by GitHub Pages from `main`. **Don't edit the generated pages
 5. Commit everything (`git add -A`) and push to `main`.
 
 Each article ends up at `/<yyyy>/<mm>/<id>/` with its own share preview (the card image). The build also writes `/stories/`, `/about/`, `sitemap.xml`, `robots.txt` and `feed.xml`.
+
+## Plainly put (background explainers)
+Evergreen pieces at `/plainly-put/<id>/`, written to the style guide. Add `content/explainers/<id>.html` starting with a meta block:
+```
+<!--meta
+{"id": "government-shutdowns", "title": "How a government shutdown works", "subject": "Congress",
+ "dek": "One-sentence summary.", "reviewed": "2026-12-08"}
+-->
+```
+then the body like an article: plain prose, `<h3>` sections, "The case each side makes" where there is a live policy dispute, and a Sources list. `subject` groups it on the index page. When you change an explainer or a story makes it out of date, update it and its `reviewed` date. Link to an explainer from text with `{{explainer:<id>}}`; a story shows explainers in a "Plainly put" box by listing them in its `background` meta. Each explainer page lists the stories that link to it.
+
