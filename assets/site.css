@@ -133,9 +133,6 @@ footer .wrap{align-items:flex-start}
 /* phones: "pocket edition" - one folded column that still reads like a paper */
 .mini{display:none}
 @media(max-width:600px){
-  .mini{display:block;position:fixed;z-index:20;top:0;left:0;right:0;background:var(--bg);text-align:center;padding:7px 0 5px;border-bottom:3px double var(--ink);transform:translateY(-110%);transition:transform .2s}
-  .mini.on{transform:none}
-  .mini a{text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em}
   .front .cols p:first-child::first-letter{float:left;font-weight:800;font-size:3.4em;line-height:.85;margin:.06em .08em 0 0}
   .side{border:1px solid var(--rule);border-left:3px solid var(--amber);padding:12px 14px;margin-top:4px}
   .side hr,.side hr~*{display:none}
@@ -173,3 +170,15 @@ footer .wrap{align-items:flex-start}
 nav.topics{justify-content:flex-start;border-bottom:0;padding-block:0;gap:8px}
 nav.topics a{flex:none;padding:5px 10px}
 nav.topics a[aria-current=page]{text-decoration:none}
+
+
+/* locked header: a slim bar with the nameplate and sections appears once the masthead scrolls away */
+.mini{display:block;position:fixed;z-index:20;top:0;left:0;right:0;background:var(--bg);border-bottom:3px double var(--ink);transform:translateY(-110%);transition:transform .2s;visibility:hidden}
+.mini.on{transform:none;visibility:visible}
+.mini .wrap{display:flex;align-items:center;gap:20px;height:50px}
+.mini-name{font:800 22px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.mini nav{border:0;padding:0;margin-left:auto;flex-wrap:nowrap}
+.mini nav a{padding:8px 10px;font-size:14px;white-space:nowrap}
+.mini-search{font:700 13px 'Archivo',system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:6px 12px;cursor:pointer}
+.mini-search:hover{box-shadow:0 2px 0 var(--amber)}
+@media(max-width:760px){.mini nav{display:none}.mini .wrap{justify-content:space-between;height:46px}.mini-name{font-size:20px}}
