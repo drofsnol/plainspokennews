@@ -170,3 +170,6 @@ footer .wrap{align-items:flex-start}
 .uses li a{font-weight:700;text-decoration:none}.uses li a:hover{text-decoration:underline;text-decoration-color:var(--amber)}
 .uses li span{font-size:13px;color:var(--soft);margin-left:6px}
 @media(max-width:600px){.bg{padding:10px 12px}.bg span{display:none}.explainer .deck{font-size:18px}}
+nav.topics{justify-content:flex-start;border-bottom:0;padding-block:0;gap:8px}
+nav.topics a{flex:none;padding:5px 10px}
+nav.topics a[aria-current=page]{text-decoration:none}
