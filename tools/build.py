@@ -24,7 +24,8 @@ Content:
 
 Output (all generated, do not edit by hand):
   index.html                     front page: lead block + six newest other stories
-  stories/index.html             every article, newest first
+  stories/index.html             every article, newest first, grouped by month, with topic links
+  topics/<topic>/index.html      one page per category
   about/index.html
   <SECTION_SLUG>/index.html      every explainer, grouped by subject
   <SECTION_SLUG>/<id>/index.html one page per explainer, listing the stories that use it
@@ -184,6 +185,26 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
 </html>
 """
 
+def slug(text): return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+def topic_bar(topics, current=""):
+    links = "".join(
+        f'<a href="/topics/{slug(t)}/"{" aria-current=\"page\"" if t == current else ""}>{esc(t)} <span>{len(items)}</span></a>'
+        for t, items in topics)
+    all_link = f'<a href="/stories/"{" aria-current=\"page\"" if not current else ""}>All <span>{sum(len(i) for _, i in topics)}</span></a>'
+    return f'<nav class="topics sans" aria-label="Topics">{all_link}{links}</nav>'
+
+def by_month(arts):
+    out, cur = [], None
+    for a in arts:
+        m = f"{a['d'].strftime('%B')} {a['d'].year}"
+        if m != cur:
+            if cur: out.append("</ol>")
+            out.append(f'<h2 class="month sans">{m}</h2>\n<ol>'); cur = m
+        out.append(f"<li>{card_link(a)}</li>")
+    if cur: out.append("</ol>")
+    return "\n".join(out)
+
 def card_link(a, tag="a"):
     return (f'<a href="{a["path"]}"><span class="label sans">{esc(a["category"])} · {short_date(a["d"])}</span>'
             f'<h3>{esc(a["headline"])}</h3><p>{esc(a["dek"])}</p></a>')
@@ -202,7 +223,9 @@ def main():
 
     # article pages
     for a in arts:
-        others = [o for o in arts if o["id"] != a["id"]][:3]
+        same = [o for o in arts if o["id"] != a["id"] and o["category"] == a["category"]]
+        others = (same + [o for o in arts if o["id"] != a["id"] and o not in same])[:3]
+        more_label = f"More on {esc(a['category'])}" if same else "More stories"
         body = fill_explainers(fill_urls(a["body"], by_id, a["id"]), ex_by_id, a["id"])
         bg = background_box(a.get("background", []), ex_by_id, a["id"])
         more = "".join(card_link(o) for o in others)
@@ -211,15 +234,15 @@ def main():
                          "datePublished": a["date"], "description": a["dek"], "image": [SITE + img],
                          "publisher": {"@type": "Organization", "name": NAME}}, ensure_ascii=False)
         html_body = f"""<article class="story">
-<p class="label sans">{esc(a["category"])}</p>
+<p class="label sans"><a href="/topics/{slug(a["category"])}/">{esc(a["category"])}</a></p>
 <h1 class="h2">{esc(a["headline"])}</h1>
 <p class="by sans">{esc(a["byline"])}</p>
 {bg}{body}
 </article>
 <section class="morelist after">
-<p class="label sans">More stories</p>
+<p class="label sans">{more_label}</p>
 <div class="grid3">{more}</div>
-<p><a class="more sans" href="/stories/">All stories</a></p>
+<p><a class="more sans" href="/topics/{slug(a["category"])}/">Everything on {esc(a["category"])}</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>"""
         write(a["path"].strip("/") + "/index.html",
               page(a["headline"], html_body, desc=a["dek"], url=a["path"], image=img, og_type="article",
@@ -274,9 +297,16 @@ def main():
     write("index.html", page(NAME, front_body, active="front", extra_head=fwd))
 
     # all stories
-    items = "\n".join(f"<li>{card_link(a)}</li>" for a in arts)
-    write("stories/index.html", page("All stories", f'<section class="arch">\n<h1 class="h2">All stories</h1>\n<p class="note">Newest first.</p>\n<ol>\n{items}\n</ol>\n</section>',
-                                     active="stories", url="/stories/", desc="Every Plain Spoken News story, newest first."))
+    groups = {}
+    for a in arts: groups.setdefault(a["category"], []).append(a)
+    topics = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    if len({slug(t) for t, _ in topics}) != len(topics): fail("two categories make the same topic address")
+    write("stories/index.html", page("All stories", f'<section class="arch">\n<h1 class="h2">All stories</h1>\n<p class="note">{len(arts)} stories, newest first. Pick a topic to narrow the list.</p>\n{topic_bar(topics)}\n{by_month(arts)}\n</section>',
+                                     active="stories", url="/stories/", desc="Every Plain Spoken News story, newest first, by topic and month."))
+    for t, items in topics:
+        n = len(items)
+        write(f"topics/{slug(t)}/index.html", page(t, f'<section class="arch">\n<p class="label sans"><a href="/stories/">All stories</a></p>\n<h1 class="h2">{esc(t)}</h1>\n<p class="note">{n} {"story" if n == 1 else "stories"}, newest first.</p>\n{topic_bar(topics, t)}\n{by_month(items)}\n</section>',
+                                                  active="stories", url=f"/topics/{slug(t)}/", desc=f"Plain Spoken News coverage of {t}, newest first."))
 
     # about
     about = (ROOT / "content/about.html").read_text()
@@ -292,7 +322,8 @@ def main():
         ensure_ascii=False))
 
     # sitemap, robots, feed
-    urls = ["/", "/stories/"] + ([f"/{SECTION_SLUG}/"] if exps else []) + ["/about/"] + [a["path"] for a in arts] + [e["path"] for e in exps]
+    urls = (["/", "/stories/"] + ([f"/{SECTION_SLUG}/"] if exps else []) + ["/about/"] + [f"/topics/{slug(t)}/" for t, _ in topics]
+            + [a["path"] for a in arts] + [e["path"] for e in exps])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
