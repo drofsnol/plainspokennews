@@ -3,7 +3,13 @@
 
 SAMPLE / PROPOSED FORMAT. The daily Reel task still uses tools/make_reel.py.
 
-Usage: python3 tools/make_reel_v2.py reel2.json reels/<id>.mp4 --voice /path/en_US-lessac-high.onnx
+Usage:
+  python3 tools/make_reel_v2.py reel2.json reels/<id>.mp4 --engine kokoro --model kokoro.onnx --voices voices.npz --voice af_heart --music bed.wav
+  python3 tools/make_reel_v2.py reel2.json reels/<id>.mp4 --engine piper --model en_US-lessac-high.onnx
+
+Kokoro (Kokoro-82M, Apache 2.0) sounds the most natural. Model: onnx-community/Kokoro-82M-v1.0-ONNX on
+Hugging Face (onnx/model.onnx); voices.npz is built from its voices/*.bin files. --music takes a WAV bed
+(tools/make_bed.py makes one); it is mixed quietly and ducks under the voice.
 
 reel2.json:
   {"label": "CONGRESS", "date": "Dec. 9, 2026",
@@ -132,7 +138,9 @@ def wav_dur(p):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("json"); ap.add_argument("out")
-    ap.add_argument("--voice", required=True); ap.add_argument("--length-scale", default="0.92")
+    ap.add_argument("--engine", choices=["kokoro", "piper"], default="kokoro")
+    ap.add_argument("--model", required=True); ap.add_argument("--voices"); ap.add_argument("--voice", default="af_heart")
+    ap.add_argument("--speed", type=float, default=1.05); ap.add_argument("--music")
     a = ap.parse_args()
     c = json.loads(pathlib.Path(a.json).read_text())
     out = pathlib.Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
@@ -141,11 +149,19 @@ def main():
         td = pathlib.Path(td)
         # 1. narration, one file per beat
         durs, wavs = [], []
+        if a.engine == "kokoro":
+            from kokoro_onnx import Kokoro
+            import soundfile as sf
+            kk = Kokoro(a.model, a.voices)
         for i, b in enumerate(c["beats"]):
             wv = td / f"b{i}.wav"
-            subprocess.run([sys.executable, "-m", "piper", "-m", a.voice, "--length-scale", a.length_scale,
-                            "--sentence-silence", "0.25", "-f", str(wv)], input=b["say"].encode(), check=True,
-                           stderr=subprocess.DEVNULL)
+            if a.engine == "kokoro":
+                samples, sr = kk.create(b["say"], voice=a.voice, speed=a.speed, lang="en-us")
+                sf.write(str(wv), samples, sr, subtype="PCM_16")
+            else:
+                subprocess.run([sys.executable, "-m", "piper", "-m", a.model, "--length-scale", f"{1/a.speed:.3f}",
+                                "--sentence-silence", "0.25", "-f", str(wv)], input=b["say"].encode(), check=True,
+                               stderr=subprocess.DEVNULL)
             d = wav_dur(wv); wavs.append(wv); durs.append(LEAD + d + PAUSE)
             b["_speech"] = d
         total = sum(durs)
@@ -191,7 +207,14 @@ def main():
         for i, (wv, d) in enumerate(zip(wavs, durs)):
             ins += ["-i", str(wv)]
             fc.append(f"[{i}:a]adelay={int(LEAD*1000)}:all=1,apad,atrim=0:{d:.3f},aresample=44100[a{i}]")
-        fc.append("".join(f"[a{i}]" for i in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[a]")
+        if a.music:
+            ins += ["-stream_loop", "-1", "-i", a.music]; m = len(wavs)
+            fc.append("".join(f"[a{i}]" for i in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1,asplit=2[vo][sc]")
+            fc.append(f"[{m}:a]aresample=44100,atrim=0:{total:.3f},volume=0.22,afade=t=out:st={max(0,total-2):.3f}:d=2[bed]")
+            fc.append("[bed][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[duck]")
+            fc.append("[vo][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
+        else:
+            fc.append("".join(f"[a{i}]" for i in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[a]")
         aud = td / "a.m4a"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[a]",
                         "-ac", "2", "-c:a", "aac", "-b:a", "160k", str(aud)], check=True)
