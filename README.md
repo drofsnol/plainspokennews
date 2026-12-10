@@ -23,6 +23,9 @@ Static site served by GitHub Pages from `main`. **Don't edit the generated pages
 
 Each article ends up at `/<yyyy>/<mm>/<id>/` with its own share preview (the card image). The build also writes `/stories/`, `/about/`, `sitemap.xml`, `robots.txt` and `feed.xml`.
 
+## Site icon
+The icon in the browser tab (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png` at the top of the site) is made by `python3 tools/make_icons.py` (needs `pip install fonttools pillow`). Only rerun it to change the design; the build adds the links to every page.
+
 ## Plainly put (background explainers)
 Evergreen pieces at `/plainly-put/<id>/`, written to the style guide. Add `content/explainers/<id>.html` starting with a meta block:
 ```
