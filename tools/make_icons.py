@@ -8,8 +8,8 @@ Writes, at the top of the site:
   favicon.ico            16, 32 and 48 px, for older browsers and /favicon.ico requests
   apple-touch-icon.png   180 px, for iPhone/iPad home screens and bookmarks
 
-The design is a white Newsreader ExtraBold "P" (the nameplate's typeface) on the
-site's ink color, with the amber rule under it. Needs: pip install fonttools pillow
+The design is a black Newsreader ExtraBold "PS" (the nameplate's typeface) on
+white, with the site's amber rule under it. Needs: pip install fonttools pillow
 """
 import base64, io, os, pathlib
 from fontTools.ttLib import TTFont
@@ -24,21 +24,26 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 INK, AMBER, PAPER = "#151515", "#E3A82B", "#FFFFFF"
 
-def letter_path():
+def letters_path(text="PS", height=30, cx=32, base=42, track=-60):
     font = instantiateVariableFont(TTFont(TOOLS / "fonts/Newsreader.ttf"), {"wght": 800, "opsz": 36})
-    gs = font.getGlyphSet(); g = gs[font.getBestCmap()[ord("P")]]
-    bp = BoundsPen(gs); g.draw(bp); x0, _, x1, top = bp.bounds
-    s = 40 / top                      # 40 units tall in a 64-unit box
-    tx = 32.5 - (x0 + x1) / 2 * s     # centered
+    gs = font.getGlyphSet(); cmap = font.getBestCmap()
+    glyphs = [gs[cmap[ord(c)]] for c in text]
+    xs, x, bounds = [], 0, []
+    for g in glyphs:
+        bp = BoundsPen(gs); g.draw(bp); bounds.append(bp.bounds); xs.append(x); x += g.width + track
+    s = height / max(b[3] for b in bounds)       # cap height in a 64-unit box
+    left, right = bounds[0][0], xs[-1] + bounds[-1][2]
+    tx = cx - (left + right) / 2 * s             # centered
     pen = SVGPathPen(gs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
-    g.draw(TransformPen(pen, (s, 0, 0, -s, tx, 47)))
+    for g, x0 in zip(glyphs, xs):
+        g.draw(TransformPen(pen, (s, 0, 0, -s, tx + x0 * s, base)))
     return pen.getCommands()
 
 def svg(radius):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            f'<rect width="64" height="64" rx="{radius}" fill="{INK}"/>'
-            f'<path d="{letter_path()}" fill="{PAPER}"/>'
-            f'<rect x="14" y="52" width="36" height="5" fill="{AMBER}"/></svg>\n')
+            f'<rect width="64" height="64" rx="{radius}" fill="{PAPER}"/>'
+            f'<path d="{letters_path()}" fill="{INK}"/>'
+            f'<rect x="12" y="49" width="40" height="5" fill="{AMBER}"/></svg>\n')
 
 def render(pg, markup, size):
     pg.set_viewport_size({"width": size, "height": size})
