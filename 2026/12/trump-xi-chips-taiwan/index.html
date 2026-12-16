@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-16">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "China says Trump told Xi the U.S. is willing to sell it more chips; the White House hasn't said", "datePublished": "2026-12-16", "description": "Beijing's account of Tuesday's private dinner also says Trump does not support the views of Taiwan's leader. Taiwan calls that an attempt to mislead.", "image": ["https://plainspokennews.com/cards/trump-xi-chips-taiwan.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/world/">World</a></p>
 <h1 class="h2">China says Trump told Xi the U.S. is willing to sell it more chips; the White House hasn&#x27;t said</h1>
@@ -46,30 +47,30 @@
 <p>China says President Trump told Xi Jinping over dinner Tuesday that the United States is willing to export more computer chips to China, and that he does not support the views or actions of Taiwan's leader. The White House had not released its own account of the meeting or confirmed China's by the time of the reports we read Wednesday.</p>
 <p>The two leaders met for about two and a half hours at Trump National Doral, near Miami, after the G20 summit closed. They posed for a photo and took no questions.</p>
 
-<h3>What China's account says</h3>
+<h2>What China's account says</h2>
 <p>The statement from China's Foreign Ministry says the two sides "agreed to work together on chips to the benefit of both sides." It does not say which chips, how many, or whether Washington would change its export rules.</p>
 <p>On Taiwan, the self-governing island that Beijing claims as its own, it quotes Trump as saying "the U.S. policy on Taiwan has not changed." It then says the U.S. does not support "the views and actions" of the island's leader, President Lai Ching-te. Fox News noted that Trump has never said that publicly about Lai.</p>
 <p>The statement says the leaders also discussed Japan and the Korean Peninsula. It does not mention an extension of the U.S.-China trade truce, which expires Jan. 10 (see /2026/12/china-trade-truce-extension/).</p>
 
-<h3>How Taiwan responded</h3>
+<h2>How Taiwan responded</h2>
 <p>Taiwan's Foreign Ministry said Beijing was "attempting to mislead the international community" and described the statement as a form of "cognitive warfare." It said Taiwan stays in close contact with the U.S. side. Global Times, a Chinese state newspaper, called Trump's reported words a "heavy blow" to supporters of Taiwan independence.</p>
 <p>The U.S. does not formally recognize Taiwan as a country, but a 1979 law commits it to help the island defend itself. A $14 billion arms package for Taiwan is still waiting for Trump's approval. He put it on hold in May and called it a "negotiating chip" with Beijing, Politico reported. That month, he also said he was not looking for Taiwan to become independent and wanted both sides to cool down.</p>
 
-<h3>Why chips are a sore point</h3>
+<h2>Why chips are a sore point</h2>
 <p>The timing is awkward. Congress is investigating how advanced Nvidia chips ended up in China despite export limits, and Nvidia CEO Jensen Huang told senators this month that some had been smuggled there (/2026/12/huang-hearing/). On Tuesday, Reuters reported that Nvidia had paused shipments to China of several less powerful chips that U.S. rules allow.</p>
 <p>Trump's own policy has moved both ways. He allowed limited sales of an older AI chip, the H200, to approved buyers in China. Last month, his administration tightened rules on Chinese companies renting computing power from data centers abroad.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p><strong>Supporters of selling more chips to China</strong> want American companies to stay in that market, at least with products below the top tier. Huang told senators he wants American technology to be "the foundation by which the world builds its industry." He argues that keeping China dependent on U.S. chips would slow the growth of its own chipmakers. Commerce Secretary Howard Lutnick made a similar argument in July 2025, saying the goal was to get Chinese developers "addicted to the American technology stack." Supporters say sales help U.S. companies and keep American technology the world's standard.</p>
 <p><em>Opponents' main concern: the chips could strengthen China's military and help it catch up in AI.</em></p>
 <p><strong>Opponents, from both parties,</strong> want tighter limits written into law. Rep. John Moolenaar, R-Mich., who chairs the House committee on China, said last month that the most advanced chips "are simply not for sale to our foremost enemy." Sen. Tim Scott, R-S.C., chairman of the Banking Committee, said the door to China "must be slammed shut." On Monday, Sens. Elizabeth Warren, D-Mass., John Kennedy, R-La., Jim Banks, R-Ind., and Andy Kim, D-N.J., asked Lutnick to suspend licenses for Nvidia AI chips going to China, citing "large-scale diversion" of the technology. They say limits protect national security and America's lead in AI.</p>
 <p><em>Supporters' main concern: cutting China off would cost U.S. companies sales and speed up China's effort to build its own chips.</em></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>Everything known about what was said at the dinner comes from one side. ABC News said it could not independently verify the report. After meetings like this, each government usually publishes its own version and stresses different points, and Washington's is missing.</p>
 <p>Even if the account is accurate, being "willing" to export more is not a change in the rules. Analysts told Australia's ABC the leaders' many meetings this year have produced little. Scott Kennedy of the Center for Strategic and International Studies called the agreements "historically modest."</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
 <tbody>
@@ -81,10 +82,10 @@
 </table></div>
 <p class="note">Lean labels are our own rough read, not a formal rating.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>Lutnick is due before the Senate Banking Committee on Thursday, where chip exports are expected to be a main topic. New limits on chip exports are part of the annual defense bill, which is stuck: the House failed Tuesday for the second time in a week, 212-216, to open debate on it, over unrelated disputes. If Congress leaves for the year without passing it, the chip measures would have to wait for 2027.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261216_12080827.html">China's Ministry of Foreign Affairs, statement on the dinner, Dec. 16</a></li>
 <li><a href="https://www.politico.com/news/2026/12/16/china-trump-semiconductors-taiwan-xi-dinner-01214203">Politico, Dec. 16</a> (read <a href="https://www.yahoo.com/news/politics/articles/china-says-trump-pledged-chips-164255422.html">via Yahoo News</a>)</li>
@@ -109,7 +110,7 @@
 <p><a class="more sans" href="/topics/world/">Everything on World</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-04">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Employers cut 6,000 jobs in November, but unemployment dipped to 4%", "datePublished": "2026-12-04", "description": "The jobless rate fell mostly because people stopped looking for work.", "image": ["https://plainspokennews.com/cards/november-jobs.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/economy/">Economy</a></p>
 <h1 class="h2">Employers cut 6,000 jobs in November, but unemployment dipped to 4%</h1>
@@ -47,16 +48,16 @@
 <p>The U.S. economy lost 6,000 jobs in November, the Labor Department said Friday. Economists had expected a gain of roughly 86,000 to 90,000, and even the gloomiest forecast was for growth. It's the second month of job losses since July.</p>
 <p>The unemployment rate went the other way, falling to 4.0% from 4.1%, its lowest since January 2025. That sounds like good news, but most of the drop came from people leaving the labor force rather than finding work. The share of adults working or looking for work slipped to 61.8%.</p>
 
-<h3>The details</h3>
+<h2>The details</h2>
 <p>Revisions made the picture weaker. September's gain was cut from 60,000 to just 3,000, and October's from 165,000 to 144,000, a combined 78,000 fewer jobs than first reported. Over the past three months, the economy has added an average of about 47,000 jobs a month.</p>
 <p>Health care added 17,000 jobs and manufacturing 13,000. Leisure and hospitality lost about 31,000, couriers and messengers 22,000, and government payrolls fell by 12,000. Average hourly pay rose 0.2% for the month and 3.0% over the year.</p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>Economists disagree on how worried to be. Some say slower immigration and more retirements mean the economy doesn't need many new jobs to keep unemployment low. Some estimates put that break-even number near zero. Others see a hiring slump: one economist called it "no-hire November."</p>
 <p>The report also complicates next week's Federal Reserve meeting on Dec. 8 and 9. Inflation has stayed above the Fed's 2% target for years, and markets still expect a quarter-point rate increase. Some analysts said one weak month shouldn't change that. Others said it strengthens the case to hold off.</p>
 <p>President Trump said Thursday that Fed Chair Kevin Warsh had called to praise the economy, and he predicted Warsh would use the strength as a reason to raise rates.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
 <tbody>
@@ -69,10 +70,10 @@
 </table></div>
 <p class="note">Lean labels are our own rough read, not a formal rating.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>The Fed announces its rate decision Wednesday, Dec. 9. The December jobs report comes out Jan. 8.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.ajc.com/news/2026/12/us-hiring-stalls-as-employers-cut-6000-jobs-in-november-and-wage-growth-was-weak/">AP, via The Atlanta Journal-Constitution, Dec. 4</a></li>
 <li><a href="https://localnews8.com/?p=1694446">CNN, Dec. 4</a></li>
@@ -91,7 +92,7 @@
 <p><a class="more sans" href="/topics/economy/">Everything on Economy</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

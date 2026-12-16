@@ -26,12 +26,13 @@
   const ms = document.querySelector('.mini-search');
   if (ms) ms.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('q')?.focus(), 300); });
 
-  const q = document.getElementById('q'), list = document.getElementById('results');
+  const q = document.getElementById('q'), list = document.getElementById('results'), status = document.getElementById('search-status');
+  const say = t => { if (status) status.textContent = t; };  // read out by screen readers
   if (!q || !list) return;
   let index = null;
   const load = () => index || (index = fetch('/assets/search.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []));
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const close = () => { list.hidden = true; list.innerHTML = ''; };
+  const close = () => { list.hidden = true; list.innerHTML = ''; say(''); };
   const run = async () => {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return close();
@@ -48,6 +49,7 @@
       ? hits.map(({ a }) => `<li><a href="${a.u}"><span class="label">${esc(a.c)} · ${esc(a.t)}</span><strong>${esc(a.h)}</strong></a></li>`).join('')
       : '<li class="none">No stories match.</li>';
     list.hidden = false;
+    say(hits.length ? `${hits.length} ${hits.length === 1 ? 'story matches' : 'stories match'}. Press Enter to open the first, or Tab to the list.` : 'No stories match.');
   };
   q.addEventListener('focus', load);
   q.addEventListener('input', run);

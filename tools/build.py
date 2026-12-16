@@ -21,12 +21,13 @@ Content:
   content/front.html   the front-page lead block. Its meta block names the lead: {"lead": "<id>"}.
                        Use {{url:<id>}} for links to articles.
   content/about.html   the About page body.
+  content/privacy.html, content/terms.html   the Privacy policy and Terms of use bodies (same format as About).
 
 Output (all generated, do not edit by hand):
   index.html                     front page: lead block + six newest other stories
   stories/index.html             every article, newest first, grouped by month, with topic links
   topics/<topic>/index.html      one page per category
-  about/index.html
+  about/index.html, privacy/index.html, terms/index.html
   <SECTION_SLUG>/index.html      every explainer, grouped by subject
   <SECTION_SLUG>/<id>/index.html one page per explainer, listing the stories that use it
   <yyyy>/<mm>/<id>/index.html    one page per article, with share-preview tags
@@ -135,6 +136,7 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
         f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a>'
         for key, href, label in (("front", "/", "Front page"), ("stories", "/stories/", "All stories"), ("explainers", f"/{SECTION_SLUG}/", SECTION), ("about", "/about/", "About us")))
     full_title = title if title == NAME else f"{title} | {NAME}"
+    plate_tag = "h1" if active == "front" else "div"   # the front page's only h1 is the nameplate
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -154,29 +156,30 @@ def page(title, body, *, active="", desc=ABOUT_LINE, url="/", image="/assets/sha
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('assets/site.css')}">
 <script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <script src="{asset('assets/site.js')}" defer></script>
 {extra_head}</head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">{NAME}</a><nav aria-label="Quick links">{nav}</nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">{dateline}</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
-<div class="plate"><a href="/"><div class="h1">{NAME}</div></a><p>{TAG}</p></div>
+<div class="plate"><a href="/"><{plate_tag} class="h1">{NAME}</{plate_tag}></a><p>{TAG}</p></div>
 <div class="dbl"></div>
 <nav class="sans" aria-label="Main">{nav}</nav>
 <form class="search sans" role="search" action="/stories/" onsubmit="return false">
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 {body}
 </main>
-<footer><div class="wrap sans"><span>© {today.year} {NAME}</span>
+<footer><div class="wrap sans"><p class="legal">© {today.year} {NAME} · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>
@@ -212,6 +215,10 @@ def card_link(a, tag="a"):
     return (f'<a href="{a["path"]}"><span class="label sans">{esc(a["category"])} · {short_date(a["d"])}</span>'
             f'<h3>{esc(a["headline"])}</h3><p>{esc(a["dek"])}</p></a>')
 
+def section_heads(body):
+    """Body files use <h3> for section heads; on the page they sit right under the h1, so make them h2."""
+    return re.sub(r"<(/?)h3\b", r"<\1h2", body)
+
 def write(rel, text):
     p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
 
@@ -229,7 +236,7 @@ def main():
         same = [o for o in arts if o["id"] != a["id"] and o["category"] == a["category"]]
         others = (same + [o for o in arts if o["id"] != a["id"] and o not in same])[:3]
         more_label = f"More on {esc(a['category'])}" if same else "More stories"
-        body = fill_explainers(fill_urls(a["body"], by_id, a["id"]), ex_by_id, a["id"])
+        body = section_heads(fill_explainers(fill_urls(a["body"], by_id, a["id"]), ex_by_id, a["id"]))
         bg = background_box(a.get("background", []), ex_by_id, a["id"])
         more = "".join(card_link(o) for o in others)
         img = "/" + a["card"] if a.get("card") else "/assets/share.png"
@@ -253,7 +260,7 @@ def main():
 
     # explainers
     for e in exps:
-        body = fill_explainers(fill_urls(e["body"], by_id, e["id"]), ex_by_id, e["id"])
+        body = section_heads(fill_explainers(fill_urls(e["body"], by_id, e["id"]), ex_by_id, e["id"]))
         used = [a for a in arts if e["id"] in a.get("background", [])]
         uses = (f'<section class="uses"><p class="label sans">Stories that use this</p><ul>' +
                 "".join(f'<li><a href="{a["path"]}">{esc(a["headline"])}</a> <span class="sans">{short_date(a["d"])}</span></li>' for a in used) +
@@ -313,9 +320,16 @@ def main():
 
     # about
     about = (ROOT / "content/about.html").read_text()
-    about = re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h2">\1</h1>', about, count=1)
+    about = section_heads(re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h2">\1</h1>', about, count=1))
     write("about/index.html", page("About", f'<section class="about">\n{about}</section>', active="about", url="/about/",
                                    desc="How Plain Spoken News reports: several outlets, left, right and in between, in plain words."))
+
+    # privacy policy and terms of use: plain pages, same layout as About
+    for key, title, desc in (("privacy", "Privacy policy", "What Plain Spoken News collects about visitors (very little) and why."),
+                             ("terms", "Terms of use", "The plain-language terms for reading and sharing Plain Spoken News.")):
+        text = (ROOT / f"content/{key}.html").read_text()
+        text = section_heads(re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h2">\1</h1>', text, count=1))
+        write(f"{key}/index.html", page(title, f'<section class="about">\n{text}</section>', url=f"/{key}/", desc=desc))
 
     # search index: headline, summary, category, date and plain body text of every article
     def plain(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"\{\{(url|explainer):[a-z0-9-]+\}\}", "", t)))).strip()
@@ -325,7 +339,7 @@ def main():
         ensure_ascii=False))
 
     # sitemap, robots, feed
-    urls = (["/", "/stories/"] + ([f"/{SECTION_SLUG}/"] if exps else []) + ["/about/"] + [f"/topics/{slug(t)}/" for t, _ in topics]
+    urls = (["/", "/stories/"] + ([f"/{SECTION_SLUG}/"] if exps else []) + ["/about/", "/privacy/", "/terms/"] + [f"/topics/{slug(t)}/" for t, _ in topics]
             + [a["path"] for a in arts] + [e["path"] for e in exps])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

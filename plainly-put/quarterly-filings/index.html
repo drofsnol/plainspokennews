@@ -17,14 +17,14 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why public companies file quarterly reports", "dateModified": "2026-12-08", "description": "What the SEC requires, how the deadlines work, and what happens when a company files late.", "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/" aria-current="page">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -35,9 +35,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story explainer">
 <p class="label sans"><a href="/plainly-put/">Plainly put</a> · Business</p>
 <h1 class="h2">Why public companies file quarterly reports</h1>
@@ -45,28 +46,28 @@
 <p class="by sans">Plain Spoken News · Last reviewed Dec. 8, 2026</p>
 <p>A company whose shares trade on a U.S. stock exchange has to tell the public how it is doing on a fixed schedule. The rules come from the Securities and Exchange Commission, under laws passed after the 1929 crash. The idea is that everyone buying or selling the stock should be working from the same basic facts.</p>
 
-<h3>The main reports</h3>
+<h2>The main reports</h2>
 <p><strong>The 10-K</strong> is the annual report. It includes financial statements checked by an outside auditor, a description of the business and its risks, and management's discussion of the results.</p>
 <p><strong>The 10-Q</strong> is the quarterly report, filed for each of the first three quarters of the company's year. Its financial statements are reviewed by the auditor but not fully audited.</p>
 <p><strong>The 8-K</strong> is filed within days when something big happens between reports, such as a merger, a CEO leaving or a major lawsuit.</p>
 <p>In both the 10-K and 10-Q, top executives must sign off on whether the company's internal controls, the checks that keep its books accurate, are working. A "material weakness" means a real chance that a serious error in the financial statements would not be caught in time.</p>
 
-<h3>The deadlines</h3>
+<h2>The deadlines</h2>
 <p>The deadline depends on the company's size. For the largest companies, called large accelerated filers, the 10-Q is due 40 days after the quarter ends and the 10-K 60 days after the year ends. Smaller companies get up to 45 days for a 10-Q and 90 days for a 10-K.</p>
 <p>A company that can't make it can file a short notice, Form 12b-25, by the day after the deadline. That gives it 5 more calendar days for a 10-Q or 15 for a 10-K, and it must explain why it is late. There is no second extension.</p>
 
-<h3>When a company is still late</h3>
+<h2>When a company is still late</h2>
 <p>Missing the extended deadline doesn't bring an automatic penalty from the SEC, but it sets off other consequences. The stock exchange sends a deficiency notice, which the company has to disclose, and lists it publicly as delinquent. The company then gets a set period, usually months, to catch up before it can be delisted. A late filing can also break promises in the company's loan agreements and keep it from selling new shares quickly. The SEC can bring enforcement cases against companies that stay delinquent.</p>
 <p>Late filings are uncommon for large companies, so they draw attention. They often signal an accounting problem, an internal investigation or a dispute with the auditor, and the stock price can fall on the news.</p>
 
-<h3>The debate over quarterly reporting</h3>
+<h2>The debate over quarterly reporting</h2>
 <p>That schedule may change. In May 2026, at President Trump's urging, the SEC proposed letting companies choose to report every six months instead, replacing three 10-Qs a year with one semiannual report. The proposal drew more than 200,000 comment letters, the most the SEC has ever received, most of them opposed. A final rule needs a vote of the commission, and as of this review none had been announced.</p>
 <p><strong>Supporters</strong>, including the Business Roundtable and some large drug and energy companies, say quarterly reports push executives to chase short-term results and cost money, and that important news would still come out through other filings.</p>
 <p><em>Opponents' main concern: investors would get less information, less often.</em></p>
 <p><strong>Opponents</strong>, including many individual investors, state securities regulators and the CFA Institute, say less frequent reports would leave ordinary investors in the dark longer, raise the risk of fraud and make it costlier for companies to raise money.</p>
 <p><em>Supporters' main concern: the current schedule rewards short-term thinking and adds cost without much benefit.</em></p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://viewpoint.pwc.com/dt/us/en/sec/financial_reporting_m/financial_reporting___4_US/topic_1_registrants__US/1300_periodic_report_US/1330_exchange_act_re_US.html">PwC Viewpoint, SEC reporting deadlines and Form 12b-25</a></li>
 <li><a href="https://governance.weil.com/wp-content/uploads/2025/09/2026-SEC-Filing-Calendar-Deadlines.pdf">Weil, Gotshal &amp; Manges, "2026 SEC Filing Calendar Deadlines"</a></li>
@@ -78,7 +79,7 @@
 <section class="uses"><p class="label sans">Stories that use this</p><ul><li><a href="/2026/12/nvidia-files-10q/">Nvidia files its overdue quarterly report and warns of possible &#x27;material&#x27; export fines</a> <span class="sans">Dec. 10</span></li><li><a href="/2026/12/nvidia-late-filing/">Nvidia misses quarterly filing deadline, citing weak controls tied to its leaders&#x27; conduct</a> <span class="sans">Dec. 7</span></li></ul></section>
 </article>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

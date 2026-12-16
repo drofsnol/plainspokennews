@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-15">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Grand jury refused to indict James Comey days before a judge dismissed the leak case, prosecutor says", "datePublished": "2026-12-15", "description": "The Justice Department waited days to tell the court about the vote, and a magistrate judge has ordered prosecutors back this week to explain.", "image": ["https://plainspokennews.com/cards/comey-leak-case-dismissed.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/justice/">Justice</a></p>
 <h1 class="h2">Grand jury refused to indict James Comey days before a judge dismissed the leak case, prosecutor says</h1>
@@ -47,31 +48,31 @@
 <p>At Tuesday's hearing, U.S. Magistrate Judge Zia Faruqui called the delay "extremely troubling" and ordered prosecutors to return Friday, Dec. 18, with a fuller explanation. "It is a form of punishment for someone to sit and languish and not get an answer," he said. The prosecutor, Dustin Farahnak, denied trying to hide the vote and gave several reasons for the delay, including an outage in the court's electronic filing system. Faruqui did not accept them. "The phones were working," he said, according to CNN.</p>
 <p>The department said it respects the grand jury process but is not finished. "This investigation continues, as it should in the pursuit of justice," a spokesperson said.</p>
 
-<h3>The dismissal</h3>
+<h2>The dismissal</h2>
 <p>A federal judge in Washington on Monday dismissed the department's case accusing former FBI Director James Comey of leaking classified information to The New York Times in 2016. The judge ruled that prosecutors used the wrong kind of charging document and ran out of time.</p>
 <p>U.S. District Judge Trevor McFadden, who was appointed by President Trump, did not decide whether Comey did what he is accused of. He also left room for prosecutors to try again. "Today's ruling does not bar a grand jury from investigating Comey or a timely indictment against him," he wrote. Comey denies the charges.</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>The case concerns a Times story published Oct. 5, 2016, about a secret court order that required Yahoo to scan customers' emails. Prosecutors allege that Comey, then the FBI director, had bureau staff speak with a Times reporter to correct what he saw as errors in a Reuters story from the day before, and that this illegally passed along national defense information.</p>
 <p>Federal authorities looked into the disclosure during Trump's first term. Prosecutor John Durham recommended in a 2018 memo that no one be charged, the Associated Press reported. A later inquiry by the U.S. attorney's office in Washington closed without charges in February 2020, according to CBS News.</p>
 <p>On Oct. 5 of this year, 10 years to the day after the story ran, prosecutors filed two charges under seal. They did not go to a grand jury. Instead they used a "criminal information," a document that prosecutors can file on their own and that usually comes with a defendant's agreement to plead guilty. Comey had made no such agreement. The department described the filing as a way to stop the clock while it sought an indictment. McFadden made the papers public on Oct. 26 at Comey's request.</p>
 
-<h3>What the judge decided</h3>
+<h2>What the judge decided</h2>
 <p>Most federal crimes must be charged within five years. Congress gave prosecutors 10 years for certain national security crimes. McFadden held that the longer period covers only grand jury indictments. An information filed without the defendant's consent falls under the five-year limit, which passed in 2021.</p>
 <p>That made the October filing "a legal nullity" that could not hold the case open, he wrote in a 28-page opinion. He called the government's reading of the two laws involved a "Frankenstein's-monster approach to statutory interpretation," TheWrap reported.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p><strong>The Justice Department and President Trump</strong> say the case was properly filed and should go forward. Prosecutors argued that filing an information to pause the deadline is "a widely recognized practice" that several federal appeals courts have approved. They said Congress wanted to give the government more time to prosecute espionage crimes, not to make the deadline depend on which document is used. After the ruling, a department spokesperson stressed that it "was not on the merits," adding, "As for next steps, onward." Trump, speaking at the G20 summit in Florida, called the decision "very unfair" and said of prosecutors, "From what I understand, they'll refile it." He added, "All we want is a fair trial there."</p>
 <p><em>Comey's side's main concern: the department is stretching the rules to go after a critic of the president.</em></p>
 <p><strong>Comey and his lawyers</strong> say the case should never have been filed and want it to end. They argued that only a grand jury indictment, not a document prosecutors file on their own, can meet the 10-year deadline. Attorney Patrick Fitzgerald called the prosecution frivolous and vindictive, and said it was brought because Comey "stood up to President Trump." He pointed out that two sets of prosecutors in Trump's first administration found no charges were warranted. Comey said in a video, "I'm still innocent. I'm still not afraid of these people." Fitzgerald said the prosecution shows the department "has abandoned its principles."</p>
 <p><em>The government's main concern: an alleged leak of national defense secrets could go unanswered because of a procedural rule, without a ruling on the merits.</em></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>It is not clear why the department did not report the vote sooner. In September, the federal trial court in Washington changed its rules so that grand jury forepersons must tell the court when a panel votes against an indictment, CNN reported.</p>
 <p>The judge left the door open to a new case, but it may be hard to walk through. The 10-year period for a 2016 leak ran out in October, and Reuters reported that the lapse will make the case difficult to pursue. At an Oct. 30 hearing, a prosecutor suggested that "newly discovered overt acts," meaning later steps in an alleged conspiracy, could extend the deadline. He would not describe them, citing grand jury secrecy. McFadden did not decide whether that theory would work.</p>
 <p>News reports count the attempts to charge Comey differently, too. Fox News called this the department's third; CBS News, counting the grand jury vote separately, called it the fourth. They also describe the missed deadline differently. Some say prosecutors missed a five-year limit and others a 10-year one. Both are right: five years applied to the document they filed, and 10 years to the indictment they did not get.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
 <tbody>
@@ -85,11 +86,11 @@
 <p class="note">Lean labels are our own rough read, not a formal rating. The table covers Monday's ruling.</p>
 <p>On the grand jury vote, CNN led with prosecutors failing to tell the court, while Fox News and the Washington Examiner, which lean right, led with the vote itself. At the conservative National Review, legal writer Andrew McCarthy called the case "untenable" and said the dismissal was warranted.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>Prosecutors are due back before Faruqui on Dec. 18. The department can appeal Monday's dismissal or go to a grand jury again. It has not said which it will do.</p>
 <p>This was the third case the department had brought against Comey since September 2025. The first, which accused him of lying to Congress, was dismissed in November 2025 after a judge found that the prosecutor who brought it had been improperly appointed; the government is appealing. Another remains active in North Carolina, where Comey was indicted in April over an Instagram photo of seashells arranged to read "86 47." Prosecutors call the post a threat against Trump. Comey has asked the court to throw that case out too, saying he is being singled out.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.pbs.org/newshour/politics/grand-jury-refused-to-indict-comey-in-classified-leak-case-prosecutor-says">Associated Press (via PBS News), "Grand jury refused to indict Comey in classified leak case, prosecutor says," Dec. 15</a></li>
 <li><a href="https://www.yahoo.com/news/politics/articles/grand-jury-refused-indict-james-221354437.html">CNN (via Yahoo News), Dec. 15</a></li>
@@ -115,7 +116,7 @@
 <p><a class="more sans" href="/topics/justice/">Everything on Justice</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

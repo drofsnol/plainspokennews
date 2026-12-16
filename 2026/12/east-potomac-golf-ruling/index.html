@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-13">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Judge orders Washington's East Potomac golf course kept open, blocking Trump's planned rebuild", "datePublished": "2026-12-13", "description": "A preliminary injunction keeps the historic public course and the surrounding park open until trial, after the administration planned to close it for years to build a single championship course.", "image": ["https://plainspokennews.com/cards/east-potomac-golf-ruling.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/courts/">Courts</a></p>
 <h1 class="h2">Judge orders Washington&#x27;s East Potomac golf course kept open, blocking Trump&#x27;s planned rebuild</h1>
@@ -47,28 +48,28 @@
 <p>The order also keeps most of the rest of East Potomac Park, including Ohio Drive, open on its usual seasonal hours, with an exception for areas where seawall repairs are under way. Reyes left it to the government to decide how to run the course, whether itself or through an outside operator. The court "requires only that NPS preserve — not destroy — the status quo," she wrote, according to Reuters.</p>
 <p>The injunction replaces a temporary order Reyes issued in November that was set to expire Saturday. It lasts until the case goes to trial.</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>Trump announced in October that the park would close Nov. 15 so its three courses could be replaced with one 18-hole championship course designed by Tom Fazio, capable of hosting events like the U.S. Open, CBS News reported. A rendering he shared showed the new course covering the whole peninsula, removing a road popular with runners and cyclists along with picnic and fishing areas. The Park Service ended its lease with the National Links Trust, the nonprofit that ran the course.</p>
 <p>The D.C. Preservation League and two local golfers sued, represented by the legal group Democracy Forward. In October, the Park Service cut down hundreds of trees at the site over a holiday weekend without notifying the court, which Reyes said in October left her furious, Reuters reported.</p>
 <p>Trump has said the work would take about 18 months, but at a hearing this month a Park Service official testified that the closure could last 51 months because of a new seawall. The Interior Department estimates the seawall work alone will cost more than $300 million, CBS reported. After a Thanksgiving storm flooded parts of the park, Trump called the damage an act of God on Truth Social and urged the judge to let the project proceed.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p><strong>The administration.</strong> Trump, the Interior Department and the Park Service want to close the park, rebuild its failing seawall and turn the three courses into a single world-class venue. In court, the Justice Department argued the site has to close for safety, citing its deteriorating condition, flooding and the loss of its operator, and said the renovation would make it safer. "The Course is now dangerous and uninhabitable," Trump wrote after the storm, adding that the seawall must be raised substantially to protect the land and trees from floods, WJLA reported. The government also said the project still needs approval from federal planning and arts commissions, that it will follow environmental and historic preservation laws, and that a permitting law Congress passed this month bars judges from issuing this kind of injunction. Supporters say the plan would give the capital a safer park and a course fit for major tournaments.</p>
 <p><em>Opponents' main concern: the city would lose an affordable public course and a heavily used park for years.</em></p>
 <p><strong>The preservationists and golfers.</strong> The D.C. Preservation League and the golfers want the course and park kept as they are while the court decides whether the plan is lawful. They argue the government's stated reasons for closing it are a pretext, calling them "shifting, implausible, and at times internally incoherent," CBS reported, and point to Trump's own posts and the tree removal as signs the project was moving ahead before any review. They note that the 1897 law creating the park set it aside for "recreation and the pleasure of the people," Fox News reported. They say keeping it open protects everyday golfers, runners, cyclists and anglers who rely on one of the city's few public courses, which opened in 1919.</p>
 <p><em>Opponents' main concern: delay leaves a failing seawall and an aging course without the rebuild the government says they need.</em></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>The judge rejected the government's argument that the new permitting law barred her order, ruling that its limits apply only to lawsuits filed after the law took effect; this suit was filed in February, Fox 5 DC reported. She also called the lack of a course operator "an entirely self-inflicted and self-serving injury." Reyes has separately opened an inquiry into whether government lawyers misled her about the plans, Reuters reported.</p>
 <p>Funding is also in question. The Washington Post and New York Times have reported that the administration used $300 million from a Justice Department settlement with TikTok for Trump's projects in Washington; the acting Park Service director testified that the money is not being used for the golf renovation, CBS reported.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <p>Most outlets led with the ruling as another legal setback for Trump's plans to remake Washington, which also include a White House ballroom, Kennedy Center renovations and a 250-foot arch near Arlington National Cemetery that two other judges have blocked. Fox News and the AP both framed it as the latest legal setback for those projects. Reuters and CBS gave more space to the tree removal and the inquiry into the government's lawyers.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>The Justice Department is expected to appeal, CBS reported. The White House did not immediately comment, the AP reported. The National Capital Planning Commission, which gave the redesign preliminary approval earlier this month, has scheduled a special meeting Dec. 31 to consider final approval, though the court order keeps the course open regardless while the case continues.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.news4jax.com/news/politics/2026/12/13/judge-blocks-trumps-dc-golf-course-redo-in-latest-setback-for-the-presidents-washington-revamp/">Associated Press (via News4JAX), Dec. 12</a></li>
 <li><a href="https://lufkindailynews.com/news_reuters/top_news/judge-deals-blow-to-trumps-washington-golf-course-project/article_8441c53c-aeec-5c18-9a64-58a2b128e75e.html">Reuters (via Lufkin Daily News), Dec. 12</a></li>
@@ -86,7 +87,7 @@
 <p><a class="more sans" href="/topics/courts/">Everything on Courts</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

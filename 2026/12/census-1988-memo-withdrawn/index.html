@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Justice Department drops 1988 opinion that said the census must count people here illegally", "datePublished": "2026-12-14", "description": "A new legal opinion tells the Commerce Department to stop relying on the old advice, a step that could support the administration's plan to leave people without legal status out of the 2030 count used to divide House seats.", "image": ["https://plainspokennews.com/cards/census-1988-memo-withdrawn.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/justice/">Justice</a></p>
 <h1 class="h2">Justice Department drops 1988 opinion that said the census must count people here illegally</h1>
@@ -47,27 +48,27 @@
 <p>The new opinion, from the department's Office of Legal Counsel, was signed by Assistant Attorney General T. Elliot Gaiser and addressed to a deputy general counsel at the Commerce Department, which runs the Census Bureau. It says the 1988 memo should no longer be treated as reflecting the office's current views, Reuters reported. Politico was first to report it, according to Raw Story.</p>
 <p>The opinion is guidance for federal agencies. It does not change the census by itself, and it does not say that people without legal status must or may be left out. Reuters noted the guidance cannot be challenged directly in court, though the Census Bureau could be sued if it puts a change into effect.</p>
 
-<h3>What the opinion says</h3>
+<h2>What the opinion says</h2>
 <p>The 1988 memo, written for John Bolton, then an assistant attorney general, concluded that immigrants in the country illegally could not be excluded from the apportionment count. It leaned on the Constitution's use of "persons" rather than "citizens," and on the Supreme Court's 1982 ruling in Plyler v. Doe, American Greatness reported.</p>
 <p>Gaiser's three-page opinion gives two reasons for dropping it. First, he wrote, later changes in controlling law "cast its advice into doubt," including Supreme Court rulings on what it means to be "in" a state for census purposes. The opinion cites Franklin v. Massachusetts, a later ruling that narrowed how far Plyler reaches, and the court's 2020 decision in Trump v. New York. Second, he wrote that the old memo's historical analysis "gives us methodological pause," because it assumed a word in the Constitution means the same thing everywhere it appears.</p>
 <p>The office declined, for what it called prudential reasons, to say what the Constitution's apportionment language does require. It pointed to the pending census rulemaking and to ongoing litigation, and wrote that it was aware of "the complex litigation and regulatory history" around the question.</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>The 14th Amendment says House seats are to be divided by "the whole number of persons in each State."</p>
 <p>In his first term, President Donald Trump tried to add a citizenship question to the 2020 census, which the Supreme Court blocked, and then tried to subtract people without legal status from the 2020 apportionment count. That effort also failed. In Trump v. New York, the Supreme Court found a challenge to it premature, Democracy Docket noted.</p>
 <p>On Sept. 10, the Commerce Department proposed new residence rules for the 2030 census that would leave out of state population counts everyone except U.S. citizens and lawful permanent residents. That would include some people who are in the country legally, such as asylum seekers and refugees who do not yet have green cards. Nearly 150,000 public comments were filed, and a Forbes analysis cited by Democracy Docket found almost 90% opposed the plan. The rule is not final. A related lawsuit, Louisiana v. U.S. Department of Commerce, is pending in federal court in western Louisiana.</p>
 <p>The census decides how many House seats and Electoral College votes each state gets, guides how districts are drawn and steers federal aid. Reuters said leaving out people without legal status could have especially large effects in Texas and California. Pew Research Center has estimated about 14 million immigrants were living in the U.S. illegally in 2023, Raw Story noted.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p><b>The administration and its Republican allies</b> want the apportionment count limited to citizens and green card holders. They argue that people in the country illegally owe no allegiance to the United States and should not shift political power between states, Reuters reported. Sen. Eric Schmitt, R-Mo., said counting them cost Missouri a House seat and an Electoral College vote, and that "the Constitution was created for the People of the United States," as RedState quoted him. The Justice Department's new opinion argues the 1988 memo rested on reasoning that later court rulings have undercut, and supporters say the change would protect the voting power of citizens in states that would otherwise lose seats.</p>
 <p><i>Opponents' main concern: the Constitution says "persons," and dropping millions of residents would distort representation for everyone who lives alongside them.</i></p>
 <p><b>Civil rights groups, Democrats and many state officials</b> want the census to keep counting every resident. The American Civil Liberties Union, in comments on the September proposal, said removing millions of noncitizens breaks from the constitutional command to count the "whole number of persons" and from a practice followed in every census since 1790. Critics also argue the change would weaken the count's accuracy and shift representation away from states and cities with large immigrant populations, which Democracy Docket said would likely help Republicans. They say citizens and legal residents in those communities would lose representation along with their neighbors.</p>
 <p><i>Supporters' main concern: counting people who are here illegally hands extra House seats and electoral votes to some states at the expense of others.</i></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>The opinion clears away an old piece of internal advice, but it does not settle the constitutional question, and no court has ruled that people without legal status can be left out of apportionment. Any final census rule is widely expected to be challenged. Schmitt's claim about Missouri's lost seat was not backed by a published count in the coverage we reviewed, and no reliable state-by-state estimate follows from the memo alone.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <tr><th>Outlet</th><th>Lean</th><th>What it led with</th></tr>
 <tr><td>Reuters</td><td>Center</td><td>The memo clearing a legal path, and that it can't be challenged directly</td></tr>
@@ -79,10 +80,10 @@
 </table></div>
 <p class="note">Lean labels are our own rough read, not a formal rating.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>The Commerce Department is still working on its final 2030 residence rules. Once a rule is final and the Census Bureau acts on it, lawsuits are expected, and the question could reach the Supreme Court before the 2030 count.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.justice.gov/olc/media/1477016/dl">U.S. Justice Department, Office of Legal Counsel, "Withdrawal of the May 16, 1988, Memorandum," Dec. 11</a></li>
 <li><a href="https://gvwire.com/2026/12/12/trumps-doj-clears-path-to-exclude-migrants-without-legal-status-from-us-census/">Reuters (via GV Wire), "Trump's DOJ clears path to exclude migrants without legal status from US census," Dec. 11</a></li>
@@ -101,7 +102,7 @@
 <p><a class="more sans" href="/topics/justice/">Everything on Justice</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

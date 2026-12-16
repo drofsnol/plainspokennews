@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-11-23">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Nvidia's board brings back Jensen Huang as CEO", "datePublished": "2026-11-23", "description": "Eleven days after he resigned over reports of affairs, including one with a suspected Chinese intelligence contact, Jensen Huang is back as CEO after President Trump intervened.", "image": ["https://plainspokennews.com/assets/share.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/business/">Business</a></p>
 <h1 class="h2">Nvidia&#x27;s board brings back Jensen Huang as CEO</h1>
@@ -46,17 +47,17 @@
 <p>Nvidia's board voted unanimously on Monday to reinstate Jensen Huang as president, chief executive and board member, 11 days after he resigned. The board said it had received input from senior levels of the U.S. government and was confident his return "poses no national security risk." Nvidia's stock jumped more than 30% on the news.</p>
 <p>Huang said he was honored to return and would take on the job "with the greatest humility and renewed commitment."</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>Huang, who co-founded Nvidia 33 years ago, stepped down on Nov. 12 after news reports of extramarital affairs, including one with an Nvidia executive who reported to him. The most serious report involved Alice Huang (no relation), a former executive at Megaspeed, a Singapore company that bought large amounts of Nvidia chips. U.S. officials believe she had ties to Chinese intelligence, and the Justice Department is investigating Megaspeed over possible chip smuggling to China. Megaspeed says she left the company in 2025.</p>
 <p>Chief Financial Officer Colette Kress served as interim CEO, and board member Harvey C. Jones became the company's first board chair. On Nov. 17, the board said it did not plan to bring Huang back, even though he had said he would return if asked.</p>
 
-<h3>Trump's role</h3>
+<h2>Trump's role</h2>
 <p>President Trump called for Huang's reinstatement on Sunday night and said he had spoken with him. He later took credit, telling CNBC, "I believe my intervention was very important," and said it was easier to persuade the board after the stock fell. He said the government had "no reason to believe" Huang's return posed a security risk. Before the reinstatement, the stock had lost more than $1 trillion in market value since Huang's exit, according to City AM.</p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>The board is still investigating reports that Huang was targeted by a foreign intelligence effort, through a committee of independent directors with outside lawyers. It also created a new national security and export control committee and is hiring a chief compliance officer. Congressional investigations continue. Senate Democratic Leader Chuck Schumer said the rush to bring Huang back "underscores the need for Congress to act." Critics also questioned the board's process. Russell Hancock of Joint Venture Silicon Valley called it a "bad business practice," while a petition backing Huang's return drew hundreds of thousands of signatures.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
 <tbody>
@@ -67,10 +68,10 @@
 </table></div>
 <p class="note">Lean labels are our own rough read, not a formal rating.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>Huang was set to be questioned by congressional committees the following week. He testified before the Senate Banking Committee on Dec. 3 (see /2026/12/huang-hearing/).</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">Nvidia press release on Huang's resignation (SEC filing), Nov. 12</a></li>
 <li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm">Nvidia press release on Huang's return (SEC filing), Nov. 23</a></li>
@@ -86,7 +87,7 @@
 <p><a class="more sans" href="/topics/business/">Everything on Business</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>
