@@ -22,7 +22,7 @@ Static site served by GitHub Pages from `main`. **Don't edit the generated pages
 4. Build: `python3 tools/build.py`. It checks for missing fields and broken links and stops with `BUILD ERROR` if anything is wrong.
 5. Commit everything (`git add -A`) and push to `main`.
 
-Each article ends up at `/<yyyy>/<mm>/<id>/` with its own share preview (the card image). The build also writes `/stories/`, `/about/`, `sitemap.xml`, `robots.txt` and `feed.xml`.
+Each article ends up at `/<yyyy>/<mm>/<id>/` with its own share preview (the card image). The build also writes `/stories/`, `/about/`, `/privacy/`, `/terms/`, `sitemap.xml`, `robots.txt` and `feed.xml`.
 
 ## Site icon
 The icon in the browser tab (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png` at the top of the site) is made by `python3 tools/make_icons.py` (needs `pip install fonttools pillow`). Only rerun it to change the design; the build adds the links to every page.
@@ -37,3 +37,6 @@ Evergreen pieces at `/plainly-put/<id>/`, written to the style guide. Add `conte
 ```
 then the body like an article: plain prose, `<h3>` sections, "The case each side makes" where there is a live policy dispute, and a Sources list. `subject` groups it on the index page. When you change an explainer or a story makes it out of date, update it and its `reviewed` date. Link to an explainer from text with `{{explainer:<id>}}`; a story shows explainers in a "Plainly put" box by listing them in its `background` meta. Each explainer page lists the stories that link to it.
 
+
+## Privacy policy and Terms of use
+`content/privacy.html` and `content/terms.html` (linked from every page's footer) describe what the site actually does: no analytics, no cookies, no third-party scripts, fonts served from `assets/fonts/`. **If you ever add something that collects data or loads from another company (analytics, a newsletter form, an embedded video or post, Google Fonts), update the Privacy policy and its date in the same change.**

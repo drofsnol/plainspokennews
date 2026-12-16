@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Federal ban on most hemp THC drinks and gummies takes effect, clearing store shelves", "datePublished": "2026-12-14", "description": "A limit of 0.4 milligrams of THC per container took effect Friday after Congress passed no fix and a federal judge declined to block it, leaving hemp businesses to pull products and lay off workers.", "image": ["https://plainspokennews.com/cards/hemp-thc-ban.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/business/">Business</a></p>
 <h1 class="h2">Federal ban on most hemp THC drinks and gummies takes effect, clearing store shelves</h1>
@@ -46,33 +47,33 @@
 <p>A federal ban on most hemp-derived THC products took effect Friday, Dec. 11, and businesses that sold THC seltzers, gummies and vapes at gas stations, liquor stores and breweries spent the weekend pulling them from shelves.</p>
 <p>Under the new rules, a finished hemp product can contain no more than 0.4 milligrams of THC and similar compounds per container, not per serving. A typical hemp drink or gummy has 2 to 10 milligrams, ABC News reported, so a single 5-milligram seltzer is more than 12 times over the limit, according to Axios. Products above the cap no longer count as hemp under federal law and can be treated as marijuana, which remains illegal federally, even in states that allow their sale, USA Today reported.</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>The 2018 farm bill legalized hemp, defined as cannabis with no more than 0.3% delta-9 THC by dry weight. Companies found that a small, concentrated product could meet that definition and still get people high, and an industry of intoxicating hemp drinks and edibles grew up largely outside state marijuana rules, the Associated Press reported.</p>
 <p>In November 2025, Sen. Mitch McConnell, R-Ky., who championed the 2018 hemp law, added a new definition to the spending bill that ended the 43-day government shutdown. President Trump signed it, and it was set to take effect a year later, on Nov. 12, 2026. A ban on synthetically made cannabinoids took effect that day, but a stopgap spending bill pushed the main limit back to Dec. 11, according to Axios and Fortune.</p>
 <p>Industry groups spent the final weeks seeking another delay. Sen. Rand Paul and Rep. James Comer, both Kentucky Republicans, asked Trump to back a one-year reprieve. Hopes of attaching a fix to the spending bill Congress passed last week faded, the AP reported. On Dec. 10, U.S. District Judge James Wesley Hendrix in Texas denied an emergency request from hemp businesses to block the ban, writing that Congress is "likely the appropriate forum" for the dispute.</p>
 
-<h3>Who is affected</h3>
+<h2>Who is affected</h2>
 <p>The U.S. Hemp Roundtable, an industry group, estimates about 95% of hemp-derived cannabinoid products could be affected, USA Today reported. Whitney Economics, which studies the cannabis market, projected in a report this fall that the industry could lose $28.3 billion in retail sales and up to 225,000 jobs, Fortune reported. Those are projections, not counted losses.</p>
 <p>Some companies have already cut back. Delta Beverages of Charlotte, N.C., which sells in 26 states, said about 90% of its business is going away and laid off a significant share of its staff. Crescent Canna in Louisiana laid off more than 20 people, close to half its workforce, and shipped about 5 million cans to states with their own hemp rules, including Texas and Tennessee, the AP reported. Total Wine &amp; More kept nearly 100 stores open until midnight Thursday; its chief executive said THC drinks had been outselling vodka. In Ohio and Minnesota, craft brewers that had added THC seltzers are losing a source of revenue they say they relied on, according to Yahoo News and Axios.</p>
 <p>Hemp grown for fiber, paper and other materials is still legal. Some full-spectrum CBD products, which contain trace THC, may also fall under the cap, and industry groups say some non-intoxicating products such as topical lotions could be caught as well.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p><strong>Supporters of the ban.</strong> They include McConnell, Republican Sens. Ted Budd of North Carolina and Pete Ricketts of Nebraska, the anti-legalization group Smart Approaches to Marijuana, and much of the state-licensed marijuana industry. They say the 2018 law was never meant to allow intoxicating products and that companies exploited a loophole to sell potent drugs as hemp, often at gas stations and convenience stores where teenagers could buy them. Budd said Congress "must not give those who exploited one federal loophole the opportunity to exploit another," according to Fox News. Kevin Sabet, who leads Smart Approaches to Marijuana, called the ban "a win for kids and families." Licensed marijuana businesses argue that products that get people high should face the same testing and taxes they do.</p>
 <p><em>Opponents' main concern: the cap is so low it wipes out an entire legal industry, including responsible companies, instead of regulating it.</em></p>
 <p><strong>Those seeking regulation instead.</strong> They include Sens. Tim Sheehy, R-Mont., and Amy Klobuchar, D-Minn., Paul and Comer, the U.S. Hemp Roundtable and many retailers and brewers. They say farmers and small businesses followed the rules Congress wrote in 2018 and now face ruin. "Regulate it. Don't kill it," Sheehy said, according to Fox News. Sheehy and Klobuchar's Hemp Guardrails Act would keep qualifying products on shelves while setting a federal minimum buying age of 21 and having the Food and Drug Administration set testing, labeling and child-resistant packaging rules. Sheehy has said veterans use hemp products for PTSD and chronic pain. Trump has also supported changing the restrictions, USA Today reported, citing Semafor.</p>
 <p><em>Supporters' main concern: a new federal framework would let companies keep selling intoxicating products under a weaker set of rules than state marijuana programs.</em></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>It is not clear how hard the ban will be enforced. The Congressional Research Service said it is uncertain how aggressively federal officials will act or whether states will let businesses keep operating, Axios reported. The law required the FDA to publish lists of covered cannabinoids, and the agency missed that deadline. Judge Hendrix said that could limit enforcement of provisions that depend on those lists, but not the 0.4-milligram cap, USA Today reported. A Philadelphia cannabis lawyer told the AP he expects a patchwork of state approaches and new trouble for hemp businesses with banks and payment processors.</p>
 <p>Some states with legal marijuana may let similar products be sold through licensed dispensaries, but state permission does not shield a business from federal law, USA Today reported. Louisiana is removing over-limit products from its state hemp registry.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <p>Outlets reported the same facts. The AP and USA Today focused on layoffs and businesses closing, Axios and ABC News on what consumers can still buy, and Fox News and Fortune on the split among Republicans.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>The Texas lawsuit continues, and the judge is expected to set a schedule to consider a longer-term injunction, USA Today reported. Sheehy plans to bring back his bill when the new Congress convenes in January. Until Congress acts, the 0.4-milligram limit stays in place.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.nbcdfw.com/news/national-international/federal-ban-hemp-derived-thc-products-takes-effect-friday/4117418/">Associated Press (via NBC 5 Dallas-Fort Worth), Dec. 11</a></li>
 <li><a href="https://www.axios.com/2026/12/11/federal-thc-ban-drinks-gummies-hemp">Axios, Dec. 11</a></li>
@@ -90,7 +91,7 @@
 <p><a class="more sans" href="/topics/business/">Everything on Business</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

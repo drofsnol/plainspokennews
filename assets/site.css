@@ -4,11 +4,21 @@
    COLOUR newsprint white, black ink, thin grey rules, the Page's amber only as a hairline
    TYPE Newsreader for headlines and text, Archivo for the small labels
    LAYOUT nameplate across the top; lead story with a narrow side column; one column on phones */
+/* fonts are served from this site (no Google Fonts request), SIL Open Font License, see assets/fonts/OFL-*.txt */
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/newsreader-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/newsreader-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141618);--ink:light-dark(#151515,#E9E6DF);--soft:light-dark(#5B5B5B,#A9A69F);--rule:light-dark(#D9D6D0,#34373B);--amber:#E3A82B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+/* keyboard focus: a dark (light in dark mode) ring that stands out on any background; amber alone is too faint */
+:is(a,button,summary,input):focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px var(--amber)}
+main:focus{outline:none}
+.skip{position:absolute;z-index:30;left:8px;top:-60px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);padding:8px 14px;font-size:14px;font-weight:700}
+.skip:focus{top:8px}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
 .sans{font-family:'Archivo',system-ui,sans-serif}
 h1,h2,h3,.h1,.h2{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
@@ -56,7 +66,7 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--a
 .story .h2{font-size:clamp(32px,4.4vw,48px)}
 .by{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 24px}
 .story p{margin:0 0 18px}
-.story h3{font-size:24px;margin:34px 0 12px}
+.story h3,.story h2:not(.h2){font-size:24px;margin:34px 0 12px}
 .tbl{overflow-x:auto;margin:8px 0 18px}
 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
 th{text-align:left;font-family:'Archivo',sans-serif;font-size:13px;color:var(--soft);font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
@@ -71,6 +81,8 @@ td small{display:block;font-weight:400;color:var(--soft);font-family:'Archivo',s
 .about{max-width:700px;padding-block:28px 12px}
 .about .h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:18px}
 .about p{margin:0 0 18px}
+.about h2:not(.h2){font-size:24px;margin:34px 0 12px}
+.about ul:not(.contact-list){padding-left:1.1em;margin:0 0 18px}.about li{margin:0 0 6px}
 
 
 footer{border-top:3px double var(--ink);margin-top:36px}
@@ -83,11 +95,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 /* dark/light switch, search, contact */
 .top{align-items:center}
 .theme{font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;cursor:pointer}
-.theme:hover{border-color:var(--amber)}.theme:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.theme:hover{border-color:var(--amber)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .search{position:relative;max-width:520px;margin:12px auto 0}
-.search input{width:100%;font:15px 'Archivo',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:9px 12px}
-.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 2px 0 var(--amber)}
+.search input{width:100%;font:15px 'Archivo',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:2px;padding:9px 12px}
+.search input:focus{border-color:var(--ink)}
 .results{position:absolute;z-index:10;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--ink);max-height:60vh;overflow-y:auto}
 .results li{border-bottom:1px solid var(--rule)}.results li:last-child{border-bottom:0}
 .results a{display:block;padding:10px 12px;text-decoration:none}
@@ -96,6 +108,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .results strong{font:700 16px/1.3 'Newsreader',Georgia,serif}
 .results .none{padding:10px 12px;font-size:14px;color:var(--soft)}
 footer .wrap{align-items:flex-start}
+footer .legal{margin:0}footer .legal a{color:var(--ink)}
 .contact summary{cursor:pointer;list-style:none;font-weight:700;color:var(--ink);border:1px solid var(--ink);padding:6px 14px}
 .contact summary::-webkit-details-marker{display:none}
 .contact summary:hover{box-shadow:0 2px 0 var(--amber)}
@@ -118,7 +131,7 @@ footer .wrap{align-items:flex-start}
   .cols p:not(:first-child):not(:last-child){display:none}
   .side h3{font-size:18px}.side .big{font-size:40px}.side hr{margin:14px 0}
   .story,.arch,.about{padding-block:20px 8px}
-  .story h3{font-size:22px;margin:28px 0 10px}
+  .story h3,.story h2:not(.h2),.about h2:not(.h2){font-size:22px;margin:28px 0 10px}
   .tbl:has(th:nth-child(2):last-child) table,.tbl:has(th:nth-child(2):last-child) tbody,.tbl:has(th:nth-child(2):last-child) tr,.tbl:has(th:nth-child(2):last-child) td{display:block;width:100%}
   .tbl:has(th:nth-child(2):last-child) thead{display:none}
   .tbl:has(th:nth-child(2):last-child) tr{border-bottom:1px solid var(--rule);padding:10px 0}

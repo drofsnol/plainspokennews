@@ -17,13 +17,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/" aria-current="page">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -34,19 +34,20 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <section class="about">
 <h1 class="h2">About Plain Spoken News</h1>
 <p>Most people get their news from one or two places, and each of those places has a slant. We think you should be able to see the whole picture without reading six websites.</p>
 <p>So that's what we do. For each story, we read coverage from wire services and from outlets that lean left and right. We lay out the facts they agree on, then show how each one framed it. Where something is still unclear or in dispute, we say so instead of picking a side.</p>
 
-<h3>How a story gets made</h3>
+<h2>How a story gets made</h2>
 <p>Every story follows the same written standards. We read at least three independent outlets, including a wire service and both sides of the aisle on anything political. We check every name, title, number and date, and anything we can't confirm stays out. When a big story is still unfolding and the facts don't line up yet, we wait.</p>
 <p>We use AI tools to help us read across that many outlets and draft each story. The rules they work under are ours: what counts as a source, what makes the front page, how each side's case is presented, and what we won't publish at all. Everything is written in our own words, and every story lists its sources at the bottom so you can check our work.</p>
 
-<h3>Corrections</h3>
+<h2 id="corrections">Corrections</h2>
 <p>If we get something wrong, tell us.</p>
 <ul class="contact-list">
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>
@@ -55,7 +56,7 @@
 </ul>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>

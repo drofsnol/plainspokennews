@@ -17,15 +17,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Plain Spoken News" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=dd1132c3">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=03639cbd">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script src="/assets/site.js?v=8190e51e" defer></script>
+<script src="/assets/site.js?v=d0847fb1" defer></script>
 <meta property="article:published_time" content="2026-12-07">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Farm bill deal would delay SNAP costs for states and allow year-round E15", "datePublished": "2026-12-07", "description": "Agriculture committee leaders from both parties released a five-year farm bill, but House conservatives are already objecting and the clock is short.", "image": ["https://plainspokennews.com/cards/farm-bill-deal.png"], "publisher": {"@type": "Organization", "name": "Plain Spoken News"}}</script>
 </head>
 <body>
+<a class="skip sans" href="#main">Skip to main content</a>
 <div class="mini sans" inert><div class="wrap"><a class="mini-name" href="/">Plain Spoken News</a><nav aria-label="Quick links"><a href="/">Front page</a><a href="/stories/">All stories</a><a href="/plainly-put/">Plainly put</a><a href="/about/">About us</a></nav><button type="button" class="mini-search" aria-label="Search stories">Search</button></div></div>
 <header class="wrap">
 <div class="top sans"><span id="today">Wednesday, December 16, 2026</span><button type="button" class="theme sans" id="theme" aria-label="Switch to dark mode">Dark mode</button></div>
@@ -36,9 +36,10 @@
 <label for="q" class="vh">Search stories</label>
 <input id="q" type="search" placeholder="Search stories" autocomplete="off" aria-controls="results">
 <ul id="results" class="results" hidden></ul>
+<p id="search-status" class="vh" aria-live="polite"></p>
 </form>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <article class="story">
 <p class="label sans"><a href="/topics/congress/">Congress</a></p>
 <h1 class="h2">Farm bill deal would delay SNAP costs for states and allow year-round E15</h1>
@@ -47,7 +48,7 @@
 <p>The top Republicans and Democrats on the House and Senate agriculture committees released a negotiated five-year farm bill late Sunday. It would be the first full farm bill since 2018. The biggest trade in it: states get two more years before they have to start paying part of the cost of SNAP food benefits, and gas stations nationwide could sell E15, a gasoline blend with 15% ethanol, all year.</p>
 <p>The 1,370-page bill comes from Senate Agriculture Chairman John Boozman, R-Ark., House Agriculture Chairman Glenn "GT" Thompson, R-Pa., and the committees' top Democrats, Sen. Amy Klobuchar of Minnesota and Rep. Angie Craig of Minnesota. They want it attached to the must-pass funding bill Congress is trying to finish before government money runs out Friday, Dec. 11. Some House Republicans are already pushing back.</p>
 
-<h3>What's in it</h3>
+<h2>What's in it</h2>
 <p>SNAP, the food aid program that serves about 40 million low-income Americans, makes up most of the money in any farm bill. Last year's Republican tax and spending law, the One Big Beautiful Bill Act, said states would start covering 5% to 15% of benefit costs, depending on how many payment errors they make, beginning in October 2027 for states with error rates above 6%. The new bill pushes that start to fiscal year 2030. The Washington Sun reported that, in exchange, the most a state could be charged would rise from 15% to 20%.</p>
 <p>The bill also lets SNAP shoppers buy hot rotisserie chickens, makes online grocery buying with SNAP permanent in law, and adds measures against benefit theft, according to Newsweek and DTN/Progressive Farmer.</p>
 <p>Other pieces reported by farm-policy outlets:</p>
@@ -56,22 +57,22 @@
 <p><strong>Conservation and pesticides.</strong> The main farm conservation program, EQIP, would get $965 million less over five years than under current law, about half the cut in the Senate's earlier version. The deadline for EPA's reviews of older pesticide registrations would move from October 2026 to October 2031.</p>
 <p><strong>Left out.</strong> The "Save Our Bacon" provision, which would have overridden state animal-housing laws like California's Proposition 12, is not in the bill. Pork producers and Thompson wanted it; Democrats and some Republicans opposed it.</p>
 
-<h3>How we got here</h3>
+<h2>How we got here</h2>
 <p>The last full farm bill passed in 2018 and has been extended year by year since it expired in 2023. The House passed its own version on April 30. The Senate Agriculture Committee approved its bill on a 12-11 party-line vote in September, after a first attempt fell apart in August. Talks between the two chambers resumed in October. The SNAP cost-sharing delay was Democrats' top demand. Republicans first offered one year, then agreed to two after the November midterms, Newsweek and The Washington Sun reported.</p>
 
-<h3>The case each side makes</h3>
+<h2>The case each side makes</h2>
 <p>The main fight is over the SNAP delay.</p>
 <p><strong>The negotiators and supporters of the delay.</strong> The four committee leaders, backed by Democrats and some Republicans who have heard from state officials, want the bill passed as written. They say states need time to bring down error rates before they're billed, and that a sudden charge would hit state budgets and could put food aid at risk. Klobuchar said the bill would "protect state and local budgets by giving states two years to reduce error rates." The left-leaning Center on Budget and Policy Priorities estimated in November that 35 states and Guam could face about $9 billion in new costs in the first year. Boozman's pitch is broader: farmers have gone years without a full bill, and he said "America's agricultural producers are counting on us to deliver a five-year Farm Bill."</p>
 <p><em>Opponents' main concern: the delay keeps federal taxpayers paying for state mistakes for two more years.</em></p>
 <p><strong>The House Freedom Caucus and fiscal conservatives.</strong> These House Republicans want the cost-sharing to start on the schedule set last year. They argue that states administer SNAP and should share the bill when they make payment errors, and that putting money on the line is what will push states to clean up their programs. The Freedom Caucus called the delay "unacceptable" and urged House Republicans to "hold the line." Rep. Mary Miller, R-Ill., said it would let states off the hook while taxpayers pay for their mistakes, according to Politico as summarized by the University of Illinois' Farm Policy News. The national SNAP payment error rate was 10.62% in fiscal 2025, Newsweek reported.</p>
 <p><em>Supporters' main concern: forcing the costs on states before they can adjust could lead some to cut benefits or pull back from the program.</em></p>
 
-<h3>Where it gets complicated</h3>
+<h2>Where it gets complicated</h2>
 <p>E15 has its own split. Corn growers and biofuel producers say year-round sales would add to fuel supplies and demand for corn. Environmental groups oppose it over air quality and the conversion of more land to corn, and want more review first. Ethanol advocates say newer research shows E15 is no worse for air quality than standard E10, Reuters reported.</p>
 <p>The pesticide-review delay is drawing fire from a different direction. The American Prospect reported that "Make America Healthy Again" activists are already objecting to the five-year delay on reviews that include glyphosate.</p>
 <p>Reports also differed on some details of the beef-labeling rules, such as how ground beef would be treated. The full text will settle that.</p>
 
-<h3>How others covered it</h3>
+<h2>How others covered it</h2>
 <div class="tbl"><table>
 <thead><tr><th>Outlet</th><th>What it led with</th></tr></thead>
 <tbody>
@@ -84,10 +85,10 @@
 </table></div>
 <p class="note">Lean labels are our own rough read, not a formal rating.</p>
 
-<h3>What happens next</h3>
+<h2>What happens next</h2>
 <p>Neither chamber has voted. Supporters want the farm bill added to the funding package Senate Majority Leader John Thune is preparing ahead of the Dec. 11 deadline (see /2026/12/shutdown-deadline/). Politico reported that the Senate is expected to fold it in, but House Republican leaders are weighing a funding bill without it, and Speaker Mike Johnson has opposed large catch-all packages, according to The American Prospect. DTN reported that the White House has signed off on the deal. To pass, Republicans will need to win over enough of their own conservative House members, or Democrats.</p>
 
-<h3>Sources</h3>
+<h2>Sources</h2>
 <ul class="src">
 <li><a href="https://www.agriculture.senate.gov/newsroom/rep/press/release/senate-and-house-ag-committee-leaders-release-negotiated-farm-bill-call-on-congress-to-act">Senate Agriculture Committee release, Dec. 6</a></li>
 <li><a href="https://whbl.com/2026/12/06/us-farm-bill-text-released-calls-for-food-aid-program-renewal/">Reuters, via WHBL, Dec. 6</a></li>
@@ -108,7 +109,7 @@
 <p><a class="more sans" href="/topics/congress/">Everything on Congress</a> · <a class="more sans" href="/stories/">All stories</a></p>
 </section>
 </main>
-<footer><div class="wrap sans"><span>© 2026 Plain Spoken News</span>
+<footer><div class="wrap sans"><p class="legal">© 2026 Plain Spoken News · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/#corrections">Corrections</a></p>
 <details class="contact"><summary>Contact us</summary>
 <ul>
 <li><a href="https://facebook.com/PlainSpokenNews">Facebook</a></li>
